@@ -1,0 +1,1306 @@
+{
+ "about": "Wordings that were checked and corrected, and must stay so. reviewedFixes.test.ts fails if one is undone: `present` is a text a correction put into a key, `absent` a word a correction replaced everywhere, which must not come back in that language. An entry changes only with the English it translates, or when the wording is corrected again.",
+ "de": {
+  "present": [
+   {
+    "key": "alertRules.daysWeekdays",
+    "text": "montags bis freitags",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.notJoined",
+    "text": "Deine Einladung findest du weiter unter „Erhaltene Einladungen“, falls du es dir anders überlegst.",
+    "from": "review"
+   },
+   {
+    "key": "app.parentNeededTitle",
+    "text": "Ein Elternteil muss dieses Konto genehmigen",
+    "from": "review"
+   },
+   {
+    "key": "circles.allowAlertsOnMeDesc",
+    "text": "einen niedrigen Batteriestand",
+    "from": "review"
+   },
+   {
+    "key": "sidebar.personalAwaitingPhone",
+    "text": "deines Smartphones",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.zonePhone",
+    "text": "Zeitzone des Smartphones",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.zonePhoneOption",
+    "text": "Zeitzone des Smartphones",
+    "from": "review"
+   },
+   {
+    "key": "consent.browserNote",
+    "text": "auf deinem Smartphone",
+    "from": "review"
+   },
+   {
+    "key": "twoFactor.authenticatorApp",
+    "text": "Authentifizierungs-App",
+    "from": "review"
+   },
+   {
+    "key": "twoFactor.enterCode",
+    "text": "Authentifizierungs-App",
+    "from": "review"
+   },
+   {
+    "key": "twoFactor.backupCodeHint",
+    "text": "den Zugang zu deiner Authentifizierungs-App verloren hast",
+    "from": "review"
+   },
+   {
+    "key": "reports.sent",
+    "text": "5 Arbeitstagen",
+    "from": "review"
+   },
+   {
+    "key": "reports.helpline_gb",
+    "text": "Im Vereinigten Königreich kannst du",
+    "from": "review"
+   },
+   {
+    "key": "circles.shareHistoryDesc",
+    "text": "vollständig, auch die Zeit",
+    "from": "review"
+   },
+   {
+    "key": "circles.almostReadyBody",
+    "text": "online ist, meist innerhalb einer Minute",
+    "from": "review"
+   },
+   {
+    "key": "common.loading",
+    "text": "Wird geladen...",
+    "from": "review"
+   },
+   {
+    "key": "common.saving",
+    "text": "Wird gespeichert...",
+    "from": "review"
+   },
+   {
+    "key": "circles.saving",
+    "text": "Wird gespeichert...",
+    "from": "review"
+   },
+   {
+    "key": "circles.sending",
+    "text": "Wird gesendet...",
+    "from": "review"
+   },
+   {
+    "key": "circles.allowAlertsOnMe",
+    "text": "Benachrichtigungen über mich erlauben",
+    "from": "review"
+   },
+   {
+    "key": "time.minutesAgo",
+    "text": "vor {count} Min.",
+    "from": "review"
+   },
+   {
+    "key": "time.hoursAgo",
+    "text": "vor {count} Std.",
+    "from": "review"
+   },
+   {
+    "key": "time.daysAgo",
+    "text": "vor {count} T.",
+    "from": "review"
+   },
+   {
+    "key": "map.searchingFarther",
+    "text": "Suche in größerer Entfernung…",
+    "from": "review"
+   },
+   {
+    "key": "places.alertsMoveWithIt",
+    "text": "Benachrichtigungen für diesen Ort ziehen mit um.",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedTitle",
+    "text": "Ort verschoben",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedBody",
+    "text": "{name} wurde verschoben. Deine Benachrichtigung zieht mit um.",
+    "from": "review"
+   }
+  ],
+  "absent": [
+   {
+    "text": "werktags",
+    "from": "review"
+   },
+   {
+    "text": "Authenticator-App",
+    "from": "review"
+   },
+   {
+    "text": "Werktagen",
+    "from": "review"
+   },
+   {
+    "text": "Großbritannien",
+    "from": "review"
+   },
+   {
+    "text": "beispiel.com",
+    "from": "review"
+   }
+  ]
+ },
+ "es": {
+  "present": [
+   {
+    "key": "receivedInvites.notJoined",
+    "text": "Tu invitación sigue en «Invitaciones recibidas» por si cambias de opinión.",
+    "from": "review"
+   },
+   {
+    "key": "circles.eraseBody",
+    "text": "tu historial de ubicación",
+    "from": "review"
+   },
+   {
+    "key": "places.icon_parking",
+    "text": "Estacionamiento",
+    "from": "review"
+   },
+   {
+    "key": "circles.allowAlertsOnMe",
+    "text": "Permitir alertas sobre mí",
+    "from": "review"
+   },
+   {
+    "key": "reports.helpline_us_es",
+    "text": "Habla con alguien de confianza. En Estados Unidos, llama al {lifeline} y marca 2 para español, envía {keyword} por mensaje de texto al {text} o llama a {name} al {call}.",
+    "from": "review"
+   },
+   {
+    "key": "reports.helpline_kr",
+    "text": "desde un teléfono móvil",
+    "from": "review"
+   },
+   {
+    "key": "time.minutesAgo",
+    "text": "hace {count} min",
+    "from": "review"
+   },
+   {
+    "key": "time.hoursAgo",
+    "text": "hace {count} h",
+    "from": "review"
+   },
+   {
+    "key": "time.daysAgo",
+    "text": "hace {count} d",
+    "from": "review"
+   },
+   {
+    "key": "places.alertsMoveWithIt",
+    "text": "Las alertas de este lugar se mueven con él.",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedTitle",
+    "text": "Lugar movido",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedBody",
+    "text": "{name} cambió de sitio. Tu alerta sigue al lugar.",
+    "from": "review"
+   }
+  ],
+  "absent": [
+   {
+    "text": "Aparcamiento",
+    "from": "review"
+   },
+   {
+    "text": "historial de ubicaciones",
+    "from": "review"
+   },
+   {
+    "text": "ejemplo.com",
+    "from": "review"
+   }
+  ]
+ },
+ "fr": {
+  "present": [
+   {
+    "key": "time.minutesAgo",
+    "text": "il y a {count} min",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.blockConfirm",
+    "text": "Bloquer {name}? Cette personne ne pourra pas vous inviter dans un cercle et n'en sera pas informée.",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.needsAttention",
+    "text": "{person} demande qu'on prenne de ses nouvelles",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.notJoined",
+    "text": "Votre invitation reste dans « Invitations reçues » si vous changez d'avis.",
+    "from": "review"
+   },
+   {
+    "key": "circles.memberJoining",
+    "text": "{name} · Adhésion en cours…",
+    "from": "review"
+   },
+   {
+    "key": "reports.sent",
+    "text": "5 jours ouvrables.",
+    "from": "review"
+   },
+   {
+    "key": "guardian.mapLine",
+    "text": "visibles par le tuteur ou la tutrice",
+    "from": "review"
+   },
+   {
+    "key": "guardian.detailTitle",
+    "text": "créé par un tuteur ou une tutrice",
+    "from": "review"
+   },
+   {
+    "key": "guardian.handoverDetail",
+    "text": "La date fixée pour le transfert par la personne qui a créé ce compte est passée",
+    "from": "review"
+   },
+   {
+    "key": "consent.isMembership",
+    "text": "Vous pouvez mettre le partage en pause à tout moment; pour arrêter de partager pour de bon, vous quittez le cercle. Si le cercle vous appartient, vous le supprimez,",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.title",
+    "text": "Message de présence",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.feed",
+    "text": "Historique des messages de présence",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.type",
+    "text": "Type de message de présence",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.type_general",
+    "text": "Message de présence",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.send",
+    "text": "Envoyer le message de présence",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.sendFailed",
+    "text": "Échec de l'envoi du message de présence",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.myCheckIns",
+    "text": "Mes messages de présence",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.circleCheckIns",
+    "text": "Messages de présence du cercle",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.noCheckIns",
+    "text": "Aucun message de présence pour l'instant",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.createNew",
+    "text": "Nouveau message de présence",
+    "from": "review"
+   },
+   {
+    "key": "contextMenu.checkInHere",
+    "text": "Envoyer un message de présence ici",
+    "from": "review"
+   },
+   {
+    "key": "contextMenu.checkInAtPlace",
+    "text": "Envoyer un message de présence ici",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.type_check_in",
+    "text": "Message de présence",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.type_missed_check_in",
+    "text": "Message de présence manqué",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.checkInHelper",
+    "text": "n'envoie pas son message de présence à temps",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.checkInSelfAlert",
+    "text": "si je n'envoie pas de message de présence",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.checkInSelfAlertHelp",
+    "text": "si vous n'envoyez pas votre message de présence à temps",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.checkInTimeout",
+    "text": "Délai du message de présence",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.checkInTimeoutHelp",
+    "text": "aucun message de présence n'arrive",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.triggerCheckIn",
+    "text": "Aucun message de présence depuis",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.checkInByMember",
+    "text": "{name} a envoyé un message de présence",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.checkInByYou",
+    "text": "Vous avez envoyé un message de présence",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.checkInsNotLoaded",
+    "text": "Impossible de charger les messages de présence.",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.checkInKind",
+    "text": "Échéance du message de présence",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.onceWithin",
+    "text": "Envoyer un message de présence d'ici",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.onceEndsYou",
+    "text": "quand vous envoyez un message de présence.",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.onceEndsThem",
+    "text": "quand la personne envoie un message de présence.",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.onceSummary",
+    "text": "Message de présence d'ici {duration}",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.scheduleDue",
+    "text": "Message de présence avant",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.scheduleSummary",
+    "text": "Message de présence avant {time}",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.scheduledDueToday",
+    "text": "sans message de présence de votre part",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.scheduledCheckedInToday",
+    "text": "Message de présence envoyé.",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.scheduledCheckedInTomorrow",
+    "text": "Message de présence envoyé.",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.scheduledCheckedInOn",
+    "text": "Message de présence envoyé.",
+    "from": "review"
+   },
+   {
+    "key": "export.checkIns",
+    "text": "Messages de présence",
+    "from": "review"
+   },
+   {
+    "key": "export.noteNotRestored",
+    "text": "les messages de présence ne sont pas restaurés",
+    "from": "review"
+   },
+   {
+    "key": "notificationPrefs.category_checkIns",
+    "text": "Messages de présence",
+    "from": "review"
+   },
+   {
+    "key": "notificationPrefs.noEmail_checkIns",
+    "text": "pour les messages de présence",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.checkedIn",
+    "text": "{person} a envoyé un message de présence.",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.checkedInAt",
+    "text": "{person} a envoyé un message de présence",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.notifiesNobody",
+    "text": "les notifications poussées sont désactivées",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.channelPush",
+    "text": "notification",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.notifyPush",
+    "text": "Notification poussée",
+    "from": "review"
+   },
+   {
+    "key": "placeAlerts.notifyPush",
+    "text": "Notification poussée",
+    "from": "review"
+   },
+   {
+    "key": "notificationPrefs.pushNotifications",
+    "text": "Notifications poussées",
+    "from": "review"
+   },
+   {
+    "key": "notificationPrefs.columnPush",
+    "text": "Notification",
+    "from": "review"
+   },
+   {
+    "key": "notificationPrefs.pushFor",
+    "text": "{label} : notification",
+    "from": "review"
+   },
+   {
+    "key": "history.limitFree",
+    "text": "Forfait gratuit :",
+    "from": "review"
+   },
+   {
+    "key": "pending.limitReached",
+    "text": "avec le forfait gratuit.",
+    "from": "review"
+   },
+   {
+    "key": "circles.pauseSharing",
+    "text": "Mettre le partage en pause",
+    "from": "review"
+   },
+   {
+    "key": "circles.pauseDuration",
+    "text": "Mettre en pause pendant (minutes)",
+    "from": "review"
+   },
+   {
+    "key": "twoFactor.title",
+    "text": "Connexion en deux étapes",
+    "from": "review"
+   },
+   {
+    "key": "export.download",
+    "text": "Télécharger l'exportation",
+    "from": "review"
+   },
+   {
+    "key": "export.success",
+    "text": "Exportation téléchargée",
+    "from": "review"
+   },
+   {
+    "key": "export.failed",
+    "text": "Échec de l'exportation",
+    "from": "review"
+   },
+   {
+    "key": "export.restoreTitle",
+    "text": "Restaurer depuis une exportation",
+    "from": "review"
+   },
+   {
+    "key": "export.restoreDescription",
+    "text": "fichier d'exportation Track.",
+    "from": "review"
+   },
+   {
+    "key": "export.chooseFile",
+    "text": "Choisissez un fichier d'exportation",
+    "from": "review"
+   },
+   {
+    "key": "export.notTrackExport",
+    "text": "Ce fichier n'est pas une exportation Pingolin Track.",
+    "from": "review"
+   },
+   {
+    "key": "export.fileIncomplete",
+    "text": "Ce fichier d'exportation est incomplet",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.nameLabel",
+    "text": "Nom (visible par vous seulement)",
+    "from": "review"
+   },
+   {
+    "key": "circles.invitedYouToCircle",
+    "text": "{name} vous invite à rejoindre {circle}.",
+    "from": "review"
+   },
+   {
+    "key": "circles.invitedYouToNamedCircle",
+    "text": "Vous avez une invitation à rejoindre {circle}.",
+    "from": "review"
+   },
+   {
+    "key": "circles.invitedYouToACircle",
+    "text": "{name} vous invite à rejoindre un cercle.",
+    "from": "review"
+   },
+   {
+    "key": "circles.invitedYou",
+    "text": "Vous avez une invitation à rejoindre un cercle.",
+    "from": "review"
+   },
+   {
+    "key": "circles.inviterFallback",
+    "text": "la personne qui vous a envoyé l'invitation",
+    "from": "review"
+   },
+   {
+    "key": "session.endedTitle",
+    "text": "Votre session a été fermée",
+    "from": "review"
+   },
+   {
+    "key": "circles.admin",
+    "text": "Admin",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.daysWeekends",
+    "text": "la fin de semaine",
+    "from": "review"
+   },
+   {
+    "key": "inactivityAlerts.memberToMonitor",
+    "text": "Membre concerné",
+    "from": "review"
+   },
+   {
+    "key": "circles.allowAlertsOnMe",
+    "text": "Autoriser les alertes me concernant",
+    "from": "review"
+   },
+   {
+    "key": "time.hoursAgo",
+    "text": "il y a {count} h",
+    "from": "review"
+   },
+   {
+    "key": "time.daysAgo",
+    "text": "il y a {count} j",
+    "from": "review"
+   },
+   {
+    "key": "time.lastHour",
+    "text": "1 h",
+    "from": "review"
+   },
+   {
+    "key": "time.last24h",
+    "text": "24 h",
+    "from": "review"
+   },
+   {
+    "key": "time.lastWeek",
+    "text": "7 j",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.afterMinutes",
+    "text": "Après {count} min",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.afterHours",
+    "text": "Après {count} h",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.countdownMinutes",
+    "text": "{minutes} min",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.countdownHours",
+    "text": "{hours} h",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.countdownHoursMinutes",
+    "text": "{hours} h {minutes} min",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.batteryBelow",
+    "text": "Sous {threshold} %",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.triggerLowBattery",
+    "text": "sous {threshold} %",
+    "from": "review"
+   },
+   {
+    "key": "notificationPrefs.vermontHint",
+    "text": "entre minuit et 6 h.",
+    "from": "review"
+   },
+   {
+    "key": "photo.tooLarge",
+    "text": "de moins de 50 Mo.",
+    "from": "review"
+   },
+   {
+    "key": "settings.downloadEntireRegionsDesc",
+    "text": "peuvent atteindre 1 Go)",
+    "from": "review"
+   },
+   {
+    "key": "notificationPrefs.category_memberJoined",
+    "text": "Nouveaux membres",
+    "from": "review"
+   },
+   {
+    "key": "places.alertsMoveWithIt",
+    "text": "Les alertes de ce lieu le suivent.",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedTitle",
+    "text": "Lieu déplacé",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedBody",
+    "text": "Le lieu {name} a été déplacé. Votre alerte le suit.",
+    "from": "review"
+   }
+  ],
+  "absent": [
+   {
+    "text": "check-in",
+    "from": "review"
+   },
+   {
+    "text": "Check-in",
+    "from": "review"
+   },
+   {
+    "text": "jours ouvrés",
+    "from": "review"
+   },
+   {
+    "text": "exemple.com",
+    "from": "review"
+   },
+   {
+    "text": "Suspendre le partage",
+    "from": "review"
+   },
+   {
+    "text": "Authentification à deux facteurs",
+    "from": "review"
+   },
+   {
+    "text": "Autoriser les membres à créer des alertes me concernant",
+    "from": "review"
+   },
+   {
+    "text": "« ",
+    "from": "review"
+   },
+   {
+    "text": " »",
+    "from": "review"
+   },
+   {
+    "text": " :",
+    "from": "review"
+   },
+   {
+    "text": " ;",
+    "from": "review"
+   },
+   {
+    "text": " ?",
+    "from": "review"
+   },
+   {
+    "text": " !",
+    "from": "review"
+   }
+  ]
+ },
+ "ja": {
+  "present": [
+   {
+    "key": "sharingStatus.notSharingWithYou",
+    "text": "まだあなたと位置情報を共有していません",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.notJoined",
+    "text": "気が変わったときのために、招待は「受け取った招待」に残っています。",
+    "from": "review"
+   },
+   {
+    "key": "circles.eraseBody",
+    "text": "あなたの位置履歴",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.size",
+    "text": "大きさ：{size}",
+    "from": "review"
+   },
+   {
+    "key": "time.lastPing",
+    "text": "最終更新：",
+    "from": "review"
+   },
+   {
+    "key": "circles.allowAlertsOnMe",
+    "text": "自分に関するアラートを許可",
+    "from": "review"
+   },
+   {
+    "key": "places.alertsMoveWithIt",
+    "text": "この場所のアラートも一緒に移動します。",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedTitle",
+    "text": "場所が移動されました",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedBody",
+    "text": "{name}の位置が変更されました。アラートも一緒に移動します。",
+    "from": "review"
+   }
+  ],
+  "absent": [
+   {
+    "text": "位置情報の履歴",
+    "from": "review"
+   }
+  ]
+ },
+ "ko": {
+  "present": [
+   {
+    "key": "sharingStatus.notSharingWithYou",
+    "text": "아직 나와 위치를 공유하지 않음",
+    "from": "review"
+   },
+   {
+    "key": "sharingStatus.detailNotSharingWithYou",
+    "text": "{name} 님은 아직 나와 위치를 공유하지 않았습니다.",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.notJoined",
+    "text": "{circle}에 참여하지 않았습니다. 마음이 바뀌면 '받은 초대'에서 초대를 다시 볼 수 있습니다.",
+    "from": "review"
+   },
+   {
+    "key": "sidebar.terms",
+    "text": "서비스 약관",
+    "from": "review"
+   },
+   {
+    "key": "guardian.detailEighteen",
+    "text": "서비스 약관 6조에 절차가 있습니다.",
+    "from": "review"
+   },
+   {
+    "key": "sidebar.usPrivacyNotice",
+    "text": "미국 개인정보 고지",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.title",
+    "text": "개인정보 구역",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.unnamed",
+    "text": "개인정보 구역",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.empty",
+    "text": "아직 개인정보 구역이 없습니다.",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.full",
+    "text": "개인정보 구역은 20개까지 만들 수 있습니다.",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.newTitle",
+    "text": "새 개인정보 구역",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.editTitle",
+    "text": "개인정보 구역 수정",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.deleteConfirm",
+    "text": "이 개인정보 구역을 삭제할까요?",
+    "from": "review"
+   },
+   {
+    "key": "privacyZones.makeHere",
+    "text": "여기에 개인정보 구역 만들기",
+    "from": "review"
+   },
+   {
+    "key": "circles.pausedIndefinitely",
+    "text": "공유가 종료 시각 없이 일시정지되어 있습니다.",
+    "from": "review"
+   },
+   {
+    "key": "circles.itsThem",
+    "text": "본인이 맞습니다",
+    "from": "review"
+   },
+   {
+    "key": "circles.itsNotThem",
+    "text": "본인이 아닙니다",
+    "from": "review"
+   },
+   {
+    "key": "destinations.iveArrived",
+    "text": "도착했습니다",
+    "from": "review"
+   },
+   {
+    "key": "checkIns.type_emergency_ok",
+    "text": "괜찮습니다",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.blockFailed",
+    "text": "다시 시도하세요.",
+    "from": "review"
+   },
+   {
+    "key": "reports.helpline_gb",
+    "text": "믿을 수 있는 사람과 이야기하세요. 영국에서는 {name}({call}, 무료)에 전화하거나 {site}를 방문하세요.",
+    "from": "review"
+   },
+   {
+    "key": "reports.tooMany",
+    "text": "나중에 다시 시도하세요.",
+    "from": "review"
+   },
+   {
+    "key": "reports.failed",
+    "text": "다시 시도하세요.",
+    "from": "review"
+   },
+   {
+    "key": "suspended.body",
+    "text": "Track 이용이 정지되었습니다. 이의를 제기하려면 abuse@mail.pingolin.com으로 연락하세요.",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.joinMeans",
+    "text": "이 서클의 모든 사람이 내 위치를 보게 됩니다.",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.blockConfirm",
+    "text": "이 사람은 나를 서클에 초대할 수 없게 됩니다.",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.blockConfirmUnknown",
+    "text": "이 사람은 나를 서클에 초대할 수 없게 됩니다.",
+    "from": "review"
+   },
+   {
+    "key": "circles.allowAlertsOnMe",
+    "text": "나에 대한 알림 허용",
+    "from": "review"
+   },
+   {
+    "key": "reports.helpline_kr",
+    "text": "믿을 수 있는 사람과 이야기하세요. 한국에서는 청소년상담 {call}(휴대전화는 지역번호+{call})에 전화하거나 {site}을 방문하세요.",
+    "from": "review"
+   },
+   {
+    "key": "circles.shareHistoryDescMinor",
+    "text": "켜면 이 사람들은 그때부터의 기록만 볼 수 있고, 그 이전 기록은 볼 수 없습니다.",
+    "from": "review"
+   },
+   {
+    "key": "sharingStatus.ownHistoryOffMinor",
+    "text": "켜면 이 사람들은 그때부터의 기록만 볼 수 있고, 그 이전 기록은 볼 수 없습니다.",
+    "from": "review"
+   },
+   {
+    "key": "places.alertsMoveWithIt",
+    "text": "이 장소의 알림도 함께 이동합니다.",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedTitle",
+    "text": "장소 이동됨",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedBody",
+    "text": "'{name}' 장소가 이동되었습니다. 알림도 함께 이동합니다.",
+    "from": "review"
+   }
+  ],
+  "absent": [
+   {
+    "text": "개인 정보 구역",
+    "from": "review"
+   },
+   {
+    "text": "이용약관",
+    "from": "review"
+   },
+   {
+    "text": "회원님",
+    "from": "review"
+   },
+   {
+    "text": "하십시오",
+    "from": "review"
+   },
+   {
+    "text": "일시 중지",
+    "from": "review"
+   }
+  ]
+ },
+ "pt": {
+  "present": [
+   {
+    "key": "receivedInvites.notJoined",
+    "text": "Seu convite continua em Convites recebidos",
+    "from": "review"
+   },
+   {
+    "key": "circles.invitationRenewing",
+    "text": "o círculo pediu a {inviter} que confirme",
+    "from": "review"
+   },
+   {
+    "key": "consent.browserNote",
+    "text": "no seu celular",
+    "from": "review"
+   },
+   {
+    "key": "circles.eraseBody",
+    "text": "Seu histórico de localização",
+    "from": "review"
+   },
+   {
+    "key": "pending.placeChangedMeanwhile",
+    "text": "o lugar foi alterado",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.watchingLabel",
+    "text": "Acompanhando",
+    "from": "review"
+   },
+   {
+    "key": "session.endedTitle",
+    "text": "Sua sessão foi encerrada",
+    "from": "review"
+   },
+   {
+    "key": "reports.copyHint",
+    "text": "O Pingolin vai vê-la",
+    "from": "review"
+   },
+   {
+    "key": "geocoding.searchPlaceholder",
+    "text": "Buscar regiões...",
+    "from": "review"
+   },
+   {
+    "key": "geocoding.clearSearch",
+    "text": "Limpar busca",
+    "from": "review"
+   },
+   {
+    "key": "circles.inviteHistoryWarning",
+    "text": "dois dias em um círculo gratuito e até um ano em um círculo premium",
+    "from": "review"
+   },
+   {
+    "key": "circles.allowAlertsOnMe",
+    "text": "Permitir alertas sobre mim",
+    "from": "review"
+   },
+   {
+    "key": "reports.helpline_default",
+    "text": "encontre uma linha de ajuda para crianças e adolescentes em {site}",
+    "from": "review"
+   },
+   {
+    "key": "time.minutesAgo",
+    "text": "há {count} min",
+    "from": "review"
+   },
+   {
+    "key": "time.hoursAgo",
+    "text": "há {count} h",
+    "from": "review"
+   },
+   {
+    "key": "time.daysAgo",
+    "text": "há {count} d",
+    "from": "review"
+   },
+   {
+    "key": "circles.shareHistoryDescMinor",
+    "text": "Se você ativá-lo, elas veem o seu histórico só a partir desse momento, não antes.",
+    "from": "review"
+   },
+   {
+    "key": "places.alertsMoveWithIt",
+    "text": "Os alertas deste lugar vão junto com ele.",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedTitle",
+    "text": "Lugar movido",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedBody",
+    "text": "O lugar {name} foi movido. Seu alerta vai junto com ele.",
+    "from": "review"
+   }
+  ],
+  "absent": [
+   {
+    "text": "Pesquisar regiões",
+    "from": "review"
+   },
+   {
+    "text": "exemplo.com",
+    "from": "review"
+   },
+   {
+    "text": "A Pingolin",
+    "from": "review"
+   }
+  ]
+ },
+ "zh": {
+  "present": [
+   {
+    "key": "circles.invitePastLabel",
+    "text": "同时让对方看到这个圈子过去的位置",
+    "from": "review"
+   },
+   {
+    "key": "circles.leaveFailed",
+    "text": "离开圈子失败",
+    "from": "review"
+   },
+   {
+    "key": "circles.eraseBody",
+    "text": "位置历史",
+    "from": "review"
+   },
+   {
+    "key": "receivedInvites.joinMeans",
+    "text": "才会被共享",
+    "from": "review"
+   },
+   {
+    "key": "export.noteRetention",
+    "text": "你的方案保留的",
+    "from": "review"
+   },
+   {
+    "key": "history.limitShowing",
+    "text": "你的方案上限",
+    "from": "review"
+   },
+   {
+    "key": "pending.waiting.renew",
+    "text": "就会更新给 {email} 的邀请",
+    "from": "review"
+   },
+   {
+    "key": "pending.waiting.renewCheck",
+    "text": "就会更新给 {email} 的邀请",
+    "from": "review"
+   },
+   {
+    "key": "pending.invitationEnded",
+    "text": "邀请未更新",
+    "from": "review"
+   },
+   {
+    "key": "pending.keepsChanging.renew",
+    "text": "未更新邀请",
+    "from": "review"
+   },
+   {
+    "key": "pending.what.renew",
+    "text": "更新给 {email} 的邀请",
+    "from": "review"
+   },
+   {
+    "key": "pending.whatLower.renew",
+    "text": "更新给 {email} 的邀请",
+    "from": "review"
+   },
+   {
+    "key": "circles.seesYourLocation",
+    "text": "能看到你的位置",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.scheduleDays",
+    "text": "星期",
+    "from": "review"
+   },
+   {
+    "key": "placeAlerts.helperIntro",
+    "text": "每周特定的几天和时段",
+    "from": "review"
+   },
+   {
+    "key": "alertRules.watchingLabel",
+    "text": "关注对象",
+    "from": "review"
+   },
+   {
+    "key": "circles.inviteHistoryWarning",
+    "text": "高级版圈子",
+    "from": "review"
+   },
+   {
+    "key": "circles.allowAlertsOnMe",
+    "text": "允许关于我的提醒",
+    "from": "review"
+   },
+   {
+    "key": "reports.helpline_us",
+    "text": "和你信任的人谈谈。在美国，可以拨打或发短信至 {lifeline}，也可以拨打 {name} 电话 {call}。",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.respondingBody",
+    "text": "{person}已确认你的圈子通知",
+    "from": "review"
+   },
+   {
+    "key": "places.alertsMoveWithIt",
+    "text": "此地点的提醒会随之移动。",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedTitle",
+    "text": "地点已移动",
+    "from": "review"
+   },
+   {
+    "key": "namedNotifications.placeMovedBody",
+    "text": "{name}已移动。你的提醒会随之移动。",
+    "from": "review"
+   }
+  ],
+  "absent": [
+   {
+    "text": "退出圈子",
+    "from": "review"
+   },
+   {
+    "text": "高级圈子",
+    "from": "review"
+   },
+   {
+    "text": "或给它发短信",
+    "from": "review"
+   },
+   {
+    "text": "关注请求",
+    "from": "review"
+   }
+  ]
+ }
+}

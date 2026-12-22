@@ -1,0 +1,39 @@
+# .dockerignore for the image built by the Dockerfile here.
+#
+# The Dockerfile does:
+#
+#     COPY ui/package.json ui/package-lock.json ./
+#     RUN npm ci
+#     COPY ui/ .
+#
+# The second `COPY` merges the host tree over /app. If the host's
+# ui/node_modules were in the context, its files would replace the modules `npm
+# ci` had just installed from the committed lockfile, and the app would be
+# built from whatever is on the build machine. Leaving node_modules out here
+# keeps the lockfile's versions.
+#
+# .git is left out because the build doesn't need it, and history must not end
+# up in a published layer.
+
+# --- Dependencies and build output: installed/rebuilt inside the image ---
+**/node_modules/
+**/dist/
+**/target/
+
+# --- VCS metadata ---
+.git/
+**/.git/
+
+# --- Key/cert material and provider creds ---
+**/*.key
+**/*.keystore
+**/*.jks
+**/*.p12
+**/*.p8
+**/*.mobileprovision
+**/google-services.json
+**/GoogleService-Info.plist
+
+# --- Local env files ---
+**/.env
+**/.env.*
