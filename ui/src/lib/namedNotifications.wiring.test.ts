@@ -72,11 +72,25 @@ describe('the bell and the toasts', () => {
   it('the bell and the toasts show the named words, not the row\'s own', () => {
     const bell = read('components/NotificationCenter.tsx');
     const toast = read('components/ToastContainer.tsx');
-    expect(bell).toContain('notificationCopy(t, notification, notificationsStore.factsFor(notification))');
+    expect(bell).toContain('const facts = () => notificationsStore.factsFor(notification);');
+    expect(bell).toContain('notificationCopy(t, notification, facts())');
     expect(toast).toContain('notificationCopy(t, toast.notification, notificationsStore.factsFor(toast.notification))');
     for (const [name, src] of [['NotificationCenter', bell], ['ToastContainer', toast]]) {
       expect(src, name).not.toMatch(/\{(notification|toast\.notification)\.(title|body)\}/);
     }
+  });
+});
+
+describe('when a crossing happened', () => {
+  it('its sealed time is opened with the circle\'s keys under its own field tag', () => {
+    const wiring = read('stores/namedNotifications.ts');
+    expect(wiring).toContain("openOccurredAt: (circleId, blob) => openSealedField(circleId, blob, 'occurred_at')?.text ?? null,");
+  });
+
+  it('the bell shows the row\'s time by the one rule, never the server\'s directly', () => {
+    const bell = read('components/NotificationCenter.tsx');
+    expect(bell).toContain('formatTime(rowTime(notification, facts()))');
+    expect(bell).not.toContain('createdAt');
   });
 });
 

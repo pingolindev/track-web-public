@@ -25,8 +25,6 @@
  *   Once:    a given crossing surfaces at most once, claimed by its
  *           `ledgerId`, which is byte-identical on Android, iOS and here.
  *
- * ## Kept in memory, not persisted
- *
  * Android backs the same two structures with Room tables and iOS with CacheStore
  * snapshots. This port keeps them in memory for the session only:
  *
@@ -55,8 +53,6 @@
  * It does not cost a duplicate after a reload. `reconcile` primes on first
  * observation and emits nothing, so a refresh while sitting inside a place
  * announces no arrival, as in the mobile SDK.
- *
- * ## Atomicity
  *
  * Every function here is synchronous and contains no `await`. That is the
  * ordering guarantee: JS is single-threaded, so an await-free claim path cannot

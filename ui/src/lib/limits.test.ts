@@ -88,11 +88,11 @@ describe('limitFromResponse', () => {
 /**
  * Only a subscription gate is a limit. The backends' own rule, in
  * `pingolin_api::codes`: "A `402 Payment Required` denial should carry one of
- * these as `error_code` plus a structured QuotaError", and track-backend sends
- * each of its gates through `payment_required_quota`. It also sends coded
- * refusals that are not gates (`forbidden_with_code`, `conflict_with_code`, …).
- * "This person does not allow alerts on their movements in this circle" is one,
- * and must not show with an Upgrade link under it.
+ * these as `error_code` plus a structured QuotaError", and the server sends
+ * each of its gates that way. It also sends coded refusals that are not gates
+ * (`forbidden_with_code`, `conflict_with_code`, …). "This person does not allow
+ * alerts on their movements in this circle" is one, and must not show with an
+ * Upgrade link under it.
  */
 describe('only a subscription gate counts as a limit', () => {
   const quota = { resource: 'places', is_count_limit: true, current: 2, limit: 2, tier: 'free' };

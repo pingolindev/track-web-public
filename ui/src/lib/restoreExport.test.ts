@@ -665,7 +665,7 @@ describe('restoring settings', () => {
 
     it('falls back to midnight of the day bucket when there is no time at all', async () => {
       await restoreAll(fileWith([], { locations: [legacy()] }));
-      // The same conversion track-ingest uses for an E2EE row.
+      // The same conversion the server uses for an E2EE row.
       expect(apiPost.mock.calls[0][1].locations[0].inserted_at_ms).toBe(MIDNIGHT);
     });
 

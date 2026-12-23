@@ -161,8 +161,8 @@ describe('one decoder for a location row', () => {
 /**
  * The row's plain `sharing_mode` / `approximate_radius_miles` come out of the
  * decoder beside the point (lib/approximateLocation). Rows as the server
- * writes them (routes/locations.rs `LocationResponse`): the two fields are
- * skipped when None, `encrypted_user_id` / `encrypted_device_id` are null.
+ * writes them: the two fields are skipped when None, `encrypted_user_id` /
+ * `encrypted_device_id` are null.
  */
 describe('how the server says to show the member', () => {
   const wire = (extra: string): LocationRow => JSON.parse(

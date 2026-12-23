@@ -19,21 +19,18 @@
 import { describe, it, expect } from 'vitest';
 import en from './i18n/locales/en.json';
 import { translate, type Translate } from './i18n/translate';
-import { checkInKind, notificationCopy, placeAlertIsArrival, type NotificationRow } from './notificationCopy';
+import { checkInKind, notificationCopy, placeAlertIsArrival, rowTime, type NotificationRow } from './notificationCopy';
 
 // Names in notifications: the bell's and the toasts' words per row type.
 //
 // The rows below are the server's own, word for word (title, body, metadata keys), so a
 // server wording change that would stop a row being recognised shows up here:
-// - place_alert: track-workers place_alerts.rs, `format!("Member {} a place", "arrived
-//   at" | "left")`, no body, {place_alert_id, place_id, target_user_id,
-//   event_type_hash}.
-// - check_in: routes/check_ins.rs 'Check-in' + `check_in_body` (and an older row's "A
-//   circle member checked in (<type>)").
-// - member_joined: routes/circles.rs `notify_members_of_join`.
-// - circle_ownership_claim / _transferred: routes/circles.rs,
-//   workers/ownership_claims.rs.
-// - sos_alert / sos_resolved: routes/sos.rs.
+// - place_alert: "Member arrived at a place" or "Member left a place", no body,
+//   {place_alert_id, place_id, target_user_id, event_type_hash}.
+// - check_in: 'Check-in' and a body (an older row's: "A circle member checked
+//   in (<type>)").
+// - member_joined, circle_ownership_claim, circle_ownership_transferred,
+//   sos_alert and sos_resolved.
 
 const t: Translate = (key, params) => translate('en', key, params);
 
@@ -167,8 +164,8 @@ describe('notificationCopy', () => {
   });
 
   // The person who asked sees who is responding and who closed it. Rows as the server writes them:
-  // routes/sos.rs 'Someone is responding' / 'Alert resolved', metadata ids only. The words match
-  // the phones': the body names them too, or is the server's own.
+  // 'Someone is responding' / 'Alert resolved', metadata ids only. The words match the phones':
+  // the body names them too, or is the server's own.
   it('responding: "{name} is responding", "Someone" for one this browser can\'t name', () => {
     const responding = row('sos_acknowledged', 'Someone is responding', 'A circle member acknowledged your request to check on you', {
       sos_id: 'abc', circle_id: CIRCLE, acknowledged_by: MAYA,
@@ -229,5 +226,32 @@ describe('notificationCopy', () => {
       expect(text, `"${text}"`).not.toMatch(/\bSOS\b/i);
       expect(text, `"${text}"`).not.toMatch(/\bkeys?\b|encrypt|decrypt/i);
     }
+  });
+});
+
+describe('rowTime: the time a row shows', () => {
+  const told = '2026-12-22T17:44:00.123456Z';
+  const toldAt = Date.parse(told);
+  const HOUR = 3_600_000;
+  const crossedAt = toldAt - HOUR;
+  const shown = (at: number) => rowTime({ ...departure, createdAt: told }, { person: 'Maya', crossedAt: at }).getTime();
+
+  it('a crossing told late shows when it happened, up to three hours back', () => {
+    for (const at of [toldAt, crossedAt, toldAt - 3 * HOUR]) expect(shown(at)).toBe(at);
+  });
+
+  it('a time after the server was told, or more than three hours before, is a wrong clock: when the server was told', () => {
+    for (const at of [toldAt + 1, toldAt + 48 * HOUR, toldAt - 3 * HOUR - 1, 1]) expect(shown(at)).toBe(toldAt);
+  });
+
+  it('one whose time did not open, or is not looked up yet, shows when the server was told', () => {
+    for (const facts of [undefined, { person: 'Maya' }, { person: 'Maya', crossedAt: null }]) {
+      expect(rowTime({ ...departure, createdAt: told }, facts).getTime()).toBe(Date.parse(told));
+    }
+  });
+
+  it('a row about anything else shows when the server wrote it', () => {
+    const checkIn = row('check_in', 'Check-in', 'A circle member has checked in.');
+    expect(rowTime({ ...checkIn, createdAt: told }, { person: 'Maya', crossedAt }).getTime()).toBe(Date.parse(told));
   });
 });

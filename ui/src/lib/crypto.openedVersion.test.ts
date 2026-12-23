@@ -22,7 +22,7 @@ import {
   initCrypto, importPrivateKey, importSigningPrivateKey, getMyPublicKeyHex,
   getSigningPublicKeyHex, storeCircleKey, pinMemberKeys, loadPinnedKeysFromStorage, signWrap,
   openLocationPayload, decryptDataV2Opened, isCurrentKeyVersion, importSessionKey, getActiveKeyVersion,
-  configureRecordGate, refreshKeyViews, locationAadV3, deriveUserPseudonymFromKey, decryptData, storeSelfKey,
+  configureRecordGate, refreshKeyViews, locationAadV3, deriveUserPseudonymFromKey, decryptData, encryptDataV2, storeSelfKey,
   SELF_CIRCLE_ID,
   DOMAIN_ROTATION_MEMBER_WRAP, type EncryptedData, type RecordGate,
 } from './crypto';
@@ -201,6 +201,19 @@ describe('the version that opened a row', () => {
     expect(cur?.keyVersion).toBe(1);
     expect(isCurrentKeyVersion(SELF_CIRCLE_ID, 1)).toBe(true);
     expect(isCurrentKeyVersion(SELF_CIRCLE_ID.replace(/-/g, ''), 1), 'the personal slot in any spelling').toBe(true);
+  });
+
+  it('a field sealed under the personal key opens after that key is replaced, and says it is not the one in use', () => {
+    storeSelfKey(new Uint8Array(sodium.randombytes_buf(32)));
+    const before = encryptDataV2(SELF_CIRCLE_ID, 'a list', 'privacy_zones');
+    storeSelfKey(new Uint8Array(sodium.randombytes_buf(32)));
+    const after = encryptDataV2(SELF_CIRCLE_ID, 'a newer list', 'privacy_zones');
+    const old = decryptDataV2Opened(SELF_CIRCLE_ID, before, 'privacy_zones');
+    const now = decryptDataV2Opened(SELF_CIRCLE_ID, after, 'privacy_zones');
+    expect(old.text).toBe('a list');
+    expect(isCurrentKeyVersion(SELF_CIRCLE_ID, old.keyVersion)).toBe(false);
+    expect(now.text).toBe('a newer list');
+    expect(isCurrentKeyVersion(SELF_CIRCLE_ID, now.keyVersion)).toBe(true);
   });
 
   it('current is the version sealed under, exactly: never one below, never one held ABOVE it (a record that waits or was refused)', () => {

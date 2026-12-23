@@ -108,10 +108,9 @@ function readOwnPhoto(avatar: any, account: string | null | undefined): any {
  * `account`: the account signed in here.
  *
  * The circles' keys the file carries are this account's membership wraps,
- * with no signer (export.rs CircleMembershipExport): the server's word. They
- * read this file and nothing else (a file-only key store, wiped when the
- * file is read), and never enter the key store this browser seals, delivers
- * and signs from.
+ * with no signer: the server's word. They read this file and nothing else (a
+ * file-only key store, wiped when the file is read), and never enter the key
+ * store this browser seals, delivers and signs from.
  */
 export function decryptExportData(data: any, account?: string | null): any {
   // Only rows that name a circle, each by its canonical id: the export's

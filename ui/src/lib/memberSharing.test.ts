@@ -40,9 +40,8 @@ import {
  * Why a member's location is not updating. The roster fixtures below are the
  * members endpoint's JSON as the server writes it (snake_case,
  * `sharing_paused_until` as null rather than absent, the time as chrono's
- * `to_rfc3339()` writes a Postgres timestamp: "+00:00", microseconds;
- * track-backend routes/circles.rs `CircleMemberResponse`), not this app's own
- * types, which would agree with any spelling of the field.
+ * `to_rfc3339()` writes a Postgres timestamp: "+00:00", microseconds), not
+ * this app's own types, which would agree with any spelling of the field.
  */
 
 const t: Translate = (key, params) => translate('en', key, params);
@@ -287,7 +286,7 @@ describe('the map holds no position for a member who is not sharing', () => {
 
 /**
  * A minor's choice: the roster's `location_hidden_from_you` and `your_location_hidden`, true or
- * absent, as track-backend `CircleMemberResponse` writes them.
+ * absent, as the server writes them.
  */
 describe('a minor who has not shared their location with you', () => {
   it('reads the two flags, and nothing when they are absent', () => {

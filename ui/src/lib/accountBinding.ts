@@ -18,8 +18,8 @@
 
 /**
  * Every request this page sends to its own API with the cookie names the
- * account whose state the page holds. The header and its 409 are a
- * middleware in pingolin-auth-client, which track-backend links.
+ * account whose state the page holds. The header and its 409 are the
+ * server's.
  *
  * The auth cookie is shared by every tab of this browser. A tab of A stays
  * open, or hidden, while someone signs in as B in another tab: its keys, pins,

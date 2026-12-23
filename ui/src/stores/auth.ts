@@ -241,7 +241,7 @@ const [keysUnavailable, setKeysUnavailable] = createSignal(false);
  */
 const [sessionEnd, setSessionEnd] = createSignal<SessionEnd | null>(null);
 // Effective premium entitlement (own subscription or circle-derived) and its
-// source, fetched from track-backend. Drives premium gating and the tier badge.
+// source, fetched from the server. Drives premium gating and the tier badge.
 const [effectivePremium, setEffectivePremium] = createSignal(false);
 const [premiumSource, setPremiumSource] = createSignal<'own' | 'circle' | 'none'>('none');
 
@@ -271,7 +271,7 @@ function stopSessionRefresh() {
   }
 }
 
-/** Track's product slug, as track-backend asks auth about it (circle_quota.rs `"product_slug": "track"`). */
+/** Track's product slug, as the server asks auth about it (`"product_slug": "track"`). */
 const TRACK_PRODUCT = 'track';
 
 /** Returns 'Premium' if the user's own plan includes Track, else 'Free': any other
@@ -281,7 +281,7 @@ const TRACK_PRODUCT = 'track';
 const subscriptionTier = () => (user()?.entitled_products?.includes(TRACK_PRODUCT) ? 'Premium' : 'Free');
 
 /**
- * Fetch effective premium entitlement from track-backend. Premium can be the
+ * Fetch effective premium entitlement from the server. Premium can be the
  * user's own subscription or circle-derived (any member of a circle they're in
  * is subscribed); `source` distinguishes them. Gate premium controls on
  * effectivePremium() to match the server, and label circle-derived premium via

@@ -45,7 +45,9 @@ describe('privacy zones wiring', () => {
     const store = read('stores/privacyZones.ts');
     expect(store).toContain("export const PRIVACY_ZONES_FIELD_TAG = 'privacy_zones';");
     expect(store).toContain('seal: (json) => encryptDataV2(SELF_CIRCLE_ID, json, PRIVACY_ZONES_FIELD_TAG),');
-    expect(store).toContain('open: (sealed) => decryptDataV2(SELF_CIRCLE_ID, sealed, PRIVACY_ZONES_FIELD_TAG),');
+    const open = between(store, 'open: (sealed) => {', '\n  },');
+    expect(open).toContain('decryptDataV2Opened(SELF_CIRCLE_ID, sealed, PRIVACY_ZONES_FIELD_TAG);');
+    expect(open).toContain('keyInUse: isCurrentKeyVersion(SELF_CIRCLE_ID, keyVersion)');
     expect(store).toContain('canSeal: () => hasSelfKey(),');
     expect(read('lib/crypto.ts')).toContain("export const SELF_CIRCLE_ID = '00000000-0000-0000-0000-000000000000';");
   });

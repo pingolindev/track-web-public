@@ -61,7 +61,7 @@ export interface EncryptedBlob {
   ciphertext: string;
 }
 
-/** The server's four (track-backend routes/check_ins.rs VALID_CHECK_IN_TYPES). */
+/** The four types the server takes. */
 export type CheckInType = 'safe_arrival' | 'arrived' | 'general' | 'emergency_ok';
 
 export interface CheckIn {
@@ -558,15 +558,13 @@ function createCheckInsStore() {
    * wire value (`typeInfo?.label || type`) over CHECK_IN_TYPES, which leaves
    * out `emergency_ok`, would show that literal string to the user.
    *
-   * The web has no check-in UI: a check-in requires the current GPS location,
-   * so it is made on a phone. Nothing here renders a type; this lookup and the
-   * store around it are kept for when a screen does.
+   * The web can't make a check-in: it requires the current GPS location, so it
+   * is made on a phone. Nothing uses this emoji lookup yet.
    *
-   * Such a screen labels with `t(`checkIns.type_${type}`)` and puts
-   * `'checkIns.type_'` back in translationKeys.test.ts's DYNAMIC_KEY_DOMAINS,
-   * reading the domain from routes/check_ins.rs's VALID_CHECK_IN_TYPES rather
-   * than from this file's CHECK_IN_TYPES: that list is the picker's choices,
-   * not every type the server sends. The test fails on an undeclared prefix.
+   * A screen that names a type labels it with `t(`checkIns.type_${type}`)`,
+   * as AlertEventsModal does. translationKeys.test.ts checks those words
+   * against serverCheckInTypes.fixture.ts: this file's CHECK_IN_TYPES is the
+   * picker's choices, not every type the server sends.
    */
   const getCheckInTypeEmoji = (type: CheckInType): string => {
     const typeInfo = CHECK_IN_TYPES.find(t => t.id === type);

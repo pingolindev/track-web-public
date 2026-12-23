@@ -25,8 +25,7 @@
  *
  * An account's line says the invitation went to their Track account, not that
  * they will see it: an invitee who blocked the inviter is told nothing, and the
- * server answers "notified" all the same, to keep the block private
- * (routes/circles.rs invitee_may_be_told).
+ * server answers "notified" all the same, to keep the block private.
  */
 import type { Translate } from './i18n/translate';
 

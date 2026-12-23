@@ -21,11 +21,11 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 /**
  * The privacy endpoints and the verbs they are registered under.
  *
- * The server registers these as: .route("/api/v1/privacy/circles/{circle_id}",
- *   put(...update_privacy_settings))
- *   .route("/api/v1/privacy/circles/{circle_id}/bubble",  post(routes::privacy::enable_bubble))
- *   .route("/api/v1/privacy/circles/{circle_id}/pause",   post(routes::privacy::pause_sharing))
- *   .route("/api/v1/privacy/circles/{circle_id}/resume",  post(routes::privacy::resume_sharing))
+ * The server takes these as:
+ *   PUT  /api/v1/privacy/circles/{circle_id}
+ *   POST /api/v1/privacy/circles/{circle_id}/bubble
+ *   POST /api/v1/privacy/circles/{circle_id}/pause
+ *   POST /api/v1/privacy/circles/{circle_id}/resume
  *
  * axum answers a known path with an unknown method as 405, so a PUT to the last
  * three would never set approximate position or a pause. A modal that ignored

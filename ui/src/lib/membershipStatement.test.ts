@@ -44,9 +44,9 @@ import {
  * The web mirror of the SDK's statement format 2. V1 to V3 are the SDK's
  * locked vectors (V1 at_version 7, V2 at 1, V3 at 1000000): the SDK asserts
  * them byte for byte, they were reproduced independently with @noble/curves +
- * @noble/hashes, and the server's `ring` verifier checks the same bytes
- * (track-backend membership_statement tests). Signing is deterministic
- * (Ed25519), so libsodium must reproduce the signatures exactly.
+ * @noble/hashes, and the server's `ring` verifier checks the same bytes.
+ * Signing is deterministic (Ed25519), so libsodium must reproduce the
+ * signatures exactly.
  */
 
 const SEED_B64 = Buffer.from(Array.from({ length: 32 }, (_, i) => i)).toString('base64');

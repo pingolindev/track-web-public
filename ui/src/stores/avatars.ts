@@ -81,7 +81,7 @@ const REREAD_GAP_MS = 60_000;
 /** A picture that didn't open with the keys held is asked for again this much later: its owner may have shared it anew. */
 const REOPEN_GAP_MS = 120_000;
 
-/** GET /api/v1/avatar (routes/avatars.rs OwnAvatarResponse). */
+/** The answer to GET /api/v1/avatar. */
 interface OwnAvatarApi {
   avatar_id: string;
   ciphertext: string;

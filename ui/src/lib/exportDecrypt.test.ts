@@ -43,13 +43,12 @@ import { decryptExportData, UNAVAILABLE } from './exportDecrypt';
 import { readCode } from './readCode.fixture';
 
 /**
- * The export's circle rows carry this account's membership wraps with no signer
- * (export.rs CircleMembershipExport), so the keys they open are the server's
- * word. They read the export file and nothing else: after the file is read, no
- * key of the file's is held here, in use, remembered, sealed under or handed
- * on. Where this browser holds a version with other bytes, only the key held
- * here reads the file. Real libsodium, and the modal's own reader
- * (lib/exportDecrypt) on a hostile file.
+ * The export's circle rows carry this account's membership wraps with no
+ * signer, so the keys they open are the server's word. They read the export
+ * file and nothing else: after the file is read, no key of the file's is held
+ * here, in use, remembered, sealed under or handed on. Where this browser holds
+ * a version with other bytes, only the key held here reads the file. Real
+ * libsodium, and the modal's own reader (lib/exportDecrypt) on a hostile file.
  */
 
 function installStorage() {
@@ -278,7 +277,7 @@ describe('the photo in the readable file', () => {
   const picture = new Uint8Array([
     0xff, 0xd8, 0xff, 0xc0, 0, 17, 8, 2, 0, 2, 0, 3, 1, 0x11, 0, 2, 0x11, 0, 3, 0x11, 0, 0xff, 0xd9,
   ]);
-  /** The section as the server serves it (export.rs AvatarExport). */
+  /** The section as the server serves it. */
   const section = (owner = ME, image = picture) => {
     const key = generateAvatarKey();
     const sealed = sealAvatar(key, owner, AVATAR, image);

@@ -63,9 +63,10 @@ export interface LocationNotice {
 
 /**
  * The notice in each locale, for a failed fetch only: each the server's file for that language
- * (track-backend `services/location_notice_v1_8.md`, `location_notice_v1_8_<lang>.md`) as this modal renders it:
- * the front matter, the title and everything from `## The question` on dropped, each paragraph on one line. Its
- * version is the one a grant against it names. Kept in step with track-backend's `services/location_notice_v1_8.md`.
+ * (`location_notice_v1_8.md`, `location_notice_v1_8_<lang>.md`) as this modal renders it: the front
+ * matter, the title and everything from `## The question` on dropped, each paragraph on one line.
+ * Its version is the one a grant against it names. Kept in step with the server's
+ * `location_notice_v1_8.md`.
  */
 const FALLBACKS: Record<string, { version: string; body: string }> = {
   en: {

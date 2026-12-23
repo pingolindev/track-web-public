@@ -28,8 +28,8 @@ import {
   type CheckInSchedule,
 } from './checkInSchedule';
 
-// The same cases as track-workers check_in_schedule.rs: the server, the phones
-// and this browser must agree to the minute.
+// The same cases as the server's own tests: the server, the phones and this
+// browser must agree to the minute.
 
 const iso = (s: string) => new Date(s);
 const EVERY_DAY = 0b111_1111;

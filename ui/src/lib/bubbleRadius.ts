@@ -19,9 +19,9 @@
 /**
  * The radius a member's approximate location ("Bubble mode") is blurred to, as
  * the privacy settings show it. The server keeps whole miles, 1 to 25
- * (track-backend routes/privacy.rs, `approximate_radius_miles`), so the setting
- * offers exactly those values and labels each in the reader's unit: miles where
- * road distances are in miles, kilometres everywhere else (Canada included).
+ * (`approximate_radius_miles`), so the setting offers exactly those values and
+ * labels each in the reader's unit: miles where road distances are in miles,
+ * kilometres everywhere else (Canada included).
  */
 
 import { browserRegion } from './browserRegion';

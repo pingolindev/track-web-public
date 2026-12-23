@@ -26,12 +26,11 @@ import {
 import { avatarsStore, configureAvatars, MAX_PICTURES, type PictureRow } from './avatars';
 
 /**
- * Profile pictures against a server that keeps track-backend's rules
- * (routes/avatars.rs: sizes, membership, versions, replace and cascade), over
- * the app's own API client and cryptography. What is pinned: what goes over
- * the wire opens for exactly whom it should, what comes back is shown only
- * when it is what it says it is, and every decrypted picture is revoked when
- * it goes.
+ * Profile pictures against a server that keeps the real one's rules (sizes,
+ * membership, versions, replace and cascade), over the app's own API client
+ * and cryptography. What is pinned: what goes over the wire opens for exactly
+ * whom it should, what comes back is shown only when it is what it says it
+ * is, and every decrypted picture is revoked when it goes.
  */
 
 const ME = '11111111-1111-4111-8111-111111111111';
@@ -56,7 +55,7 @@ interface Row { avatar_id: string; ciphertext: string; nonce: string; owner_wrap
 interface Share { wrapped_key: string; nonce: string; key_version: number }
 interface Answer { status: number; json: unknown }
 
-/** track-backend's avatar routes, as far as this client can tell. */
+/** The server's avatar routes, as far as this client can tell. */
 class FakeServer {
   pictures = new Map<string, Row>();
   /** `avatar|circle` -> its share. */

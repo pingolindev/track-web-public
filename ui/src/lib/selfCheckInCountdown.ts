@@ -23,11 +23,11 @@
  * It shows on the rule itself.
  *
  * The circle is alerted when the member's newest check-in in the circle, or the
- * rule's arming if that is later, is `timeoutHours` old: the worker wakes their
- * phones then (track-workers inactivity_alerts.rs `wake_floor`) and each judges
- * the same sum. Only a check-in the server has counts, since only that one is
- * seen by the circle's phones. Location rules about yourself get no countdown:
- * their clock restarts with every location the phone sends.
+ * rule's arming if that is later, is `timeoutHours` old: the server wakes the
+ * circle's phones then and each judges the same sum. Only a check-in the server
+ * has counts, since only that one is seen by the circle's phones. Location
+ * rules about yourself get no countdown: their clock restarts with every
+ * location the phone sends.
  */
 
 const MINUTE_MS = 60_000;

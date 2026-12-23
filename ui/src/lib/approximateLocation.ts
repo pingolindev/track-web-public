@@ -25,8 +25,8 @@
  * person is within 0.71 × r of it. The server says which members do this, in
  * plain text beside each /locations/latest row: `sharing_mode: "approximate"`
  * and `approximate_radius_miles`, which is r ±20 %, rounded, drawn afresh for
- * every response (track-backend routes/locations.rs: "Under "approximate" the
- * client MUST blur the coordinates before display").
+ * every response. The client has to blur the coordinates before it shows
+ * them.
  *
  * So the map draws an area there, not a pin:
  * - centred on the point that arrived. It is not snapped again here: the

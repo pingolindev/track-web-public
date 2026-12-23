@@ -232,8 +232,8 @@ interface InactivityAlertApiResponse {
   is_self_alert: boolean;
   notify_push: boolean;
   notify_email: boolean;
-  // From routes/inactivity.rs (`InactivityAlertResponse.notify_on_return`): it
-  // lets a rule created with "also alert when back online" show that once saved.
+  // From the server's answer: it lets a rule created with "also alert when back
+  // online" show that once saved.
   notify_on_return: boolean;
   cooldown_minutes: number;
   is_active: boolean;

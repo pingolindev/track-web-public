@@ -69,6 +69,12 @@ export interface NamedFacts {
    * are responding". Absent or 0: "{name} is responding".
    */
   othersResponding?: number;
+  /**
+   * When a place alert's crossing happened (epoch milliseconds), from the time
+   * sealed in its row. Null: the row has one and it didn't open here. Absent:
+   * the row has none.
+   */
+  crossedAt?: number | null;
 }
 
 export interface NotificationCopy {
@@ -120,9 +126,27 @@ function deadline(value: unknown): string | null {
   }).format(when);
 }
 
-/** The server's member_joined sentence for a newcomer shown the circle from when they joined
- * (track-backend `JOIN_ROW_BODY_FROM_NOW`). */
+/** The server's member_joined sentence for a newcomer shown the circle from when they joined */
 export const JOIN_FROM_NOW = 'They can see its locations from now on.';
+
+/** How late a crossing's report may be: the phones drop one after two hours, and an hour is left over. */
+const LATEST_REPORT_MS = 3 * 60 * 60 * 1000;
+
+/**
+ * The time `row` shows. A place alert's is when the person crossed: a phone
+ * that was offline reports late, and `createdAt` is when the server was told.
+ * It counts only when it can be true: a phone's clock can be wrong, nobody
+ * crosses after the server was told, and the phones drop a report that waited
+ * longer than `LATEST_REPORT_MS`. Otherwise, where this browser doesn't have
+ * that time, and for every other row, `createdAt`. Only what is shown: the
+ * list stays in the server's order.
+ */
+export function rowTime(row: NotificationRow & { createdAt: string }, facts: NamedFacts | undefined): Date {
+  const crossedAt = row.notificationType === 'place_alert' ? facts?.crossedAt : null;
+  const toldAt = new Date(row.createdAt);
+  const late = crossedAt ? toldAt.getTime() - crossedAt : -1;
+  return crossedAt && late >= 0 && late <= LATEST_REPORT_MS ? new Date(crossedAt) : toldAt;
+}
 
 /**
  * The words for `row`. `facts` undefined: not looked up (yet), the server's

@@ -30,7 +30,7 @@
  * go into the cipher; `crypto.ts` still chooses the key, generates the nonce and
  * selects the AAD exactly as before.
  *
- * # Wire layout (format version 1, magic 0xB1)
+ * The wire layout (format version 1, magic 0xB1):
  *
  *   off  size  field
  *  ---  ----  -----------------------------------------------------------------
@@ -50,7 +50,7 @@
  *
  * Minimum 18 bytes, maximum 35. The JSON document it replaces is 170-240 bytes.
  *
- * # Where the two languages differ
+ * Where the two languages differ:
  *
  * 1. Rounding. Rust's `f64::round` rounds half away from zero; JavaScript's
  *    `Math.round` rounds half toward +Infinity. They disagree on negative half-values
@@ -60,8 +60,6 @@
  * 2. Float width. The four optional numbers are f32, not f64. `DataView.setFloat32`
  *    and Rust's `as f32` are both IEEE-754 round-to-nearest-even, so they agree, but
  *    a value read back is the f32 value, not the f64 that went in.
- *
- * # Reading older rows
  *
  * `isPackedLocation` distinguishes the two forms by the leading byte. 0xB1 is a
  * UTF-8 continuation byte, so it can never begin a well-formed UTF-8 string: a

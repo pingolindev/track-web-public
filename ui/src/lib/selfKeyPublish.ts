@@ -52,7 +52,7 @@ import { pqSealWritersEnabled, pqSealAloneWritersEnabled } from './pqWriters';
 import { accountHeldToPairs, accountReadsSealAlone } from './accountReadiness';
 import { errorLine } from './errorLine';
 
-/** `ErrorCode::KEY_SELF_KEY_IN_USE` in crates/track-backend/src/error_codes.rs. */
+/** The server's error code for a personal key that is in use already. */
 export const KEY_SELF_KEY_IN_USE = 'key_self_key_in_use';
 
 export type SelfKeyPublishResult =

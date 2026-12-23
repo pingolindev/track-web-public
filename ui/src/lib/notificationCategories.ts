@@ -21,13 +21,12 @@
  * preferences.
  *
  * The emergency row is not a switch. The emergency family is `Undeniable` in the
- * server's preference gate
- * (`crates/track-backend/src/services/notification_prefs.rs`). It bypasses the
- * global switch, quiet hours and every per-category opt-out, and it is checked
- * before the preferences are loaded, so it cannot even be silenced by a failed
- * query. `sos_resolved` is undeniable for the same reason: an alarm nobody can
- * silence, paired with an all-clear they can, would leave a permanent "someone
- * needs attention" marker with nothing able to clear it.
+ * server's preference gate. It bypasses the global switch, quiet hours and every
+ * per-category opt-out, and it is checked before the preferences are loaded, so
+ * it cannot even be silenced by a failed query. `sos_resolved` is undeniable for
+ * the same reason: an alarm nobody can silence, paired with an all-clear they
+ * can, would leave a permanent "someone needs attention" marker with nothing
+ * able to clear it.
  *
  * So `sos_push` and `sos_email` govern nothing, and a row bound to them would be
  * a switch a worried user could turn off, believing they had, while the alerts
@@ -85,10 +84,8 @@ export function lockedNote(t: Translate = english): string {
 }
 
 /**
- * The e-mail column's lock says something else: when someone asks for
- * attention, the server e-mails every member with an address and reads no
- * preference to do it (track-backend routes/sos.rs, `SELECT user_id, email
- * FROM user_profiles WHERE user_id = ANY($1) AND email IS NOT NULL`). Same
+ * The e-mail column's lock says something else: when someone asks for attention, the
+ * server e-mails every member with an address and reads no preference to do it. Same
  * wording as track-android's `EMAIL_LOCKED_NOTE` (notificationPrefs.emailLockedNote).
  */
 export function emailLockedNote(t: Translate = english): string {

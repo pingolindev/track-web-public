@@ -46,12 +46,12 @@ export interface LimitInfo {
  *
  * A gate is what the backends send for one (`pingolin_api::codes`: "A `402
  * Payment Required` denial should carry one of these as `error_code` plus a
- * structured QuotaError"; track-backend sends each of its gates through
- * `payment_required_quota`): a 402, a `quota`, or a code of the two gate
- * families, `quota_{resource}_exceeded` and `premium_required_{feature}`. Any
- * other code is a refusal with words of its own, which an upgrade can't change:
- * the backends also send coded 403s and 400s (`alert_recipient_opted_out`, the
- * `apple_*` purchase refusals), and those are not a plan limit.
+ * structured QuotaError"; the server sends each of its gates that way): a 402,
+ * a `quota`, or a code of the two gate families, `quota_{resource}_exceeded`
+ * and `premium_required_{feature}`. Any other code is a refusal with words of
+ * its own, which an upgrade can't change: the backends also send coded 403s and
+ * 400s (`alert_recipient_opted_out`, the `apple_*` purchase refusals), and
+ * those are not a plan limit.
  */
 export function limitFromResponse(res: ApiResponse): LimitInfo | null {
   if (res.success) return null;

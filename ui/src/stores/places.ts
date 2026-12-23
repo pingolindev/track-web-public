@@ -326,8 +326,7 @@ function createPlacesStore() {
    * Every place that comes into the list goes through here, before the list is
    * set. One whose centre moved since this page last knew it: what the alerts
    * believed about people there is forgotten, and whoever listens is told. The
-   * server doesn't say so (it can't tell a move from a rename): each page
-   * finds out by itself.
+   * server doesn't say so: each page finds out by itself.
    */
   const noteCentres = (list: Place[]): void => {
     const now = Date.now();

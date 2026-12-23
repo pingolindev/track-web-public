@@ -44,9 +44,9 @@ describe('the invite dialog says how the invitation went', () => {
     const line = inviteSentText(t, 'notified', 'ana@example.com');
     expect(line).toBe("Invitation sent to ana@example.com's Pingolin Track account.");
     expect(line.toLowerCase()).not.toContain('email');
-    // An invitee who blocked the inviter is told nothing (routes/circles.rs
-    // invitee_may_be_told) while the server still answers "notified", to keep
-    // the block private. "They'll see it" would be untrue then.
+    // An invitee who blocked the inviter is told nothing while the server
+    // still answers "notified", to keep the block private. "They'll see it"
+    // would be untrue then.
     for (const [locale, dict] of Object.entries({ en, de, es, fr, ja, ko, pt, zh })) {
       expect((dict as { circles: Record<string, string> }).circles.inviteSentInApp, locale).not.toMatch(/see it|will see|verá|verra|sehen|vê|表示されます|확인할 수|看到/);
     }

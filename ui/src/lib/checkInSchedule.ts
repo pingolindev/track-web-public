@@ -17,11 +17,11 @@
  */
 
 /**
- * Scheduled check-in rules (track migration 197): "check in by 9:00 PM on
- * these days, counting from the start of the day or a from time".
+ * Scheduled check-in rules: "check in by 9:00 PM on these days, counting
+ * from the start of the day or a from time".
  *
- * The occurrence maths matches the server's (track-workers
- * check_in_schedule.rs) and the phones':
+ * The occurrence maths matches the server's and the phones':
+ *
  * - times are local to the rule's IANA zone; a time that doesn't exist that day
  *   (a spring-forward gap) is read with the offset from before the gap (2:30 AM
  *   becomes 3:30 AM summer time); one that happens twice takes the earlier;

@@ -19,14 +19,13 @@
 /**
  * Every value the server will accept for a check-in, for the tests that need the list.
  *
- * Not web's own `CheckInType` union: that union is three-valued and omits
- * `general`, while `decryptCheckIn` casts the wire value into it unchecked
- * (`response.check_in_type as CheckInType`). A domain derived from the client's
- * own type would agree with the client and miss the value it lacks.
+ * Not web's own `CheckInType` union: `decryptCheckIn` casts the wire value into
+ * it unchecked (`response.check_in_type as CheckInType`). A domain derived from
+ * the client's own type would agree with the client and miss a value it lacks.
  *
  * The label has to exist for everything the server can send, not for everything
  * this app admits it can receive.
  *
- * In step with VALID_CHECK_IN_TYPES in the server's routes/check_ins.rs.
+ * In step with the server's own list.
  */
 export const SERVER_CHECK_IN_TYPES = ['safe_arrival', 'arrived', 'general', 'emergency_ok'] as const;

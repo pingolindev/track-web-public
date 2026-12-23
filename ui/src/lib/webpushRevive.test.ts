@@ -21,13 +21,13 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 /**
  * A browser subscription is not evidence that the server can reach it.
  *
- * track-backend deactivates a web-push subscription after three failed sends,
- * and a timeout counts (`send_web_push_to_user`). Nothing about that reaches the
- * browser: `pushManager.getSubscription()` keeps returning the same live-looking
- * object. So `ensurePushSubscription` re-POSTs `/api/v1/push/subscribe` even
- * when it finds one: that is the only thing that sets `is_active = TRUE,
- * failed_count = 0` (routes/web_push.rs). Otherwise a laptop asleep through
- * three alerts would lose web push until notifications were toggled off and on.
+ * The server deactivates a web-push subscription after three failed sends, and a
+ * timeout counts. Nothing about that reaches the browser:
+ * `pushManager.getSubscription()` keeps returning the same live-looking object.
+ * So `ensurePushSubscription` re-POSTs `/api/v1/push/subscribe` even when it
+ * finds one: that is the only thing that sets `is_active = TRUE, failed_count =
+ * 0`. Otherwise a laptop asleep through three alerts would lose web push until
+ * notifications were toggled off and on.
  *
  * These drive the real `ensurePushSubscription` against a stubbed
  * ServiceWorkerRegistration.

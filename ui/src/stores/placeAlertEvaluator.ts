@@ -27,8 +27,6 @@
  * user's own private place locally. Nothing is routed through the blind server,
  * the place is never shared, and no place key is ever wrapped for a circle.
  *
- * ## The choke point
- *
  * Fed from `locationsStore.acceptAndEvaluateMemberLocation`, which is the same
  * function that applies the replay guard, like Android's single
  * `LocationRepository.persistAndEvaluate`: a caller cannot accept a location
@@ -37,8 +35,6 @@
  *
  * Fed after the guard, never before: a replayed envelope must not forge a
  * crossing. Same ordering as iOS.
- *
- * ## Presentation data is injected, not imported
  *
  * `configure()` supplies the display name, self id and roster probe. Importing
  * circlesStore/authStore here would close the cycle locations -> evaluator ->
@@ -318,7 +314,7 @@ function tagFor(crossing: Crossing): string {
  * A place in the list was moved by its owner (placesStore, once per move this
  * page sees): someone with an active alert on it is told their alert went with
  * it. The owner moved it themselves and is told nothing. From this page alone:
- * the server doesn't know which edits are moves.
+ * the server sends no word of a move.
  */
 export function announceMovedPlace(place: Place, movedAt: number, now: number = Date.now()): void {
   if (place.isOwner) return;

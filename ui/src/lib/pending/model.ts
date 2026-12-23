@@ -112,7 +112,7 @@ export const MAX_SIGNED_IDS = 20;
 /**
  * No look (and so no id killed) sooner than this after the change's last
  * statement was sent: the client gives a request 30 s (apiClient `timeout =
- * 30000`), and track-backend's handler at most 30 s more
+ * 30000`), and the server's handler at most 30 s more
  * (`HTTP_REQUEST_TIMEOUT_SECS`, default 30), so a request still in flight when
  * its answer was lost has ended, stored or not.
  */

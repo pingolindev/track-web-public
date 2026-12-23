@@ -19,7 +19,6 @@
 /**
  * Turn a decrypted timestamp into a Date, whichever way it was written.
  *
- *
  * Every phone seals a timestamp as epoch milliseconds in a decimal string:
  * `timestampMs.toString()` on Android (SosRepository.kt, CheckInRepository.kt),
  * `String(nowMs)` on iOS (SOSManager.swift, CheckInManager.swift). `new

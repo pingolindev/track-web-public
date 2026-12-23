@@ -20,10 +20,10 @@
  * "Blocked people": addresses whose owners may not invite this person to a
  * circle (wording in en.json under `blockedPeople`).
  *
- * The server keeps the list and does all of the work (track-backend
- * `services/invite_blocks`): a blocked person's invitation is made and stays
- * pending for them, and this person is never told or shown it. This module is
- * the three requests and the decisions of the dialog.
+ * The server keeps the list and does all of the work: a blocked person's
+ * invitation is made and stays pending for them, and this person is never
+ * told or shown it. This module is the three requests and the decisions of
+ * the dialog.
  */
 import { apiGet, apiPost, isApiSuccess } from './apiClient';
 
@@ -71,7 +71,7 @@ export async function listBlockedPeople(): Promise<BlockedPerson[] | null> {
 
 /**
  * The server's code for a block refused because the list holds as many
- * addresses as it may (track-backend `ErrorCode::BLOCKED_PEOPLE_LIMIT`, a 409).
+ * addresses as it may (a 409).
  */
 export const LIST_FULL_CODE = 'blocked_people_limit';
 

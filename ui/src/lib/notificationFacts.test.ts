@@ -83,6 +83,29 @@ describe('namedFacts', () => {
       .toEqual({ person: 'Maya', personId: MAYA, place: null });
   });
 
+  it('place alert: when it happened is the row\'s sealed time, opened with its circle\'s key', async () => {
+    const at = Date.parse('2026-12-22T15:02:00Z');
+    const sealed = { place_id: PLACE, target_user_id: MAYA, encrypted_occurred_at: 'sealed-time', occurred_at_nonce: 'time-nonce' };
+    const openOccurredAt = vi.fn((): string | null => String(at));
+    expect(await namedFacts(row('place_alert', sealed), deps({ openOccurredAt })))
+      .toEqual({ person: 'Maya', personId: MAYA, place: 'Home', crossedAt: at });
+    expect(openOccurredAt).toHaveBeenCalledWith(CIRCLE, { nonce: 'time-nonce', ciphertext: 'sealed-time' });
+
+    // One that doesn't open, or opens to no time, says so, and the row is still named.
+    const unreadable: Array<() => string | null> = [
+      () => null, () => '', () => 'soon', () => '0', () => '-5', () => { throw new Error('no key'); },
+    ];
+    for (const open of unreadable) {
+      expect(await namedFacts(row('place_alert', sealed), deps({ openOccurredAt: open })))
+        .toEqual({ person: 'Maya', personId: MAYA, place: 'Home', crossedAt: null });
+    }
+    // A row with no sealed time has nothing to open.
+    openOccurredAt.mockClear();
+    expect(await namedFacts(row('place_alert', { place_id: PLACE, target_user_id: MAYA }), deps({ openOccurredAt })))
+      .toEqual({ person: 'Maya', personId: MAYA, place: 'Home' });
+    expect(openOccurredAt).not.toHaveBeenCalled();
+  });
+
   it('check-in: who checked in comes from the check-in\'s own sealed id (hex), opened with the circle\'s key', async () => {
     const d = deps();
     const facts = await namedFacts(row('check_in', {

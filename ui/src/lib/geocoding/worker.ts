@@ -24,13 +24,12 @@
  * Without this, async onmessage handlers would process writeTile before
  * initAbsurdSql completes (since each message event fires independently).
  *
- * ## The official SQLite build rather than sql.js
- *
- * Every tile the pipeline ships contains FTS5 and R-Tree indexes
- * (`addresses_fts`, `pois_fts`, `addresses_geo`, `pois_geo`), roughly 47% of
- * each tile's bytes. sql.js cannot read them: its wasm is built with
- * `ENABLE_FTS3` only, so `USING fts5` fails with "no such module: fts5", and a
- * search has to scan past the indexes it downloaded.
+ * It uses the official SQLite build, not sql.js. Every tile the pipeline ships
+ * contains FTS5 and R-Tree indexes (`addresses_fts`, `pois_fts`,
+ * `addresses_geo`, `pois_geo`), roughly 47% of each tile's bytes. sql.js cannot
+ * read them: its wasm is built with `ENABLE_FTS3` only, so `USING fts5` fails
+ * with "no such module: fts5", and a search has to scan past the indexes it
+ * downloaded.
  *
  * `@sqlite.org/sqlite-wasm` has both compiled in and reads the shipped
  * tiles unchanged. Measured in a browser against the `9q9y` tile, warm,
@@ -44,7 +43,7 @@
  * is never reached and a scan runs to the end of the table, on every tile, on
  * every keystroke.
  *
- * ## What it costs over sql.js
+ * What it costs over sql.js:
  *
  *   sqlite wasm     659,806 -> 868,907 raw   (gzip 322,172 -> 402,500, +78 KB)
  *   this worker's chunk  51.7 KB -> 229.0 KB raw   (gzip 69.6 KB)

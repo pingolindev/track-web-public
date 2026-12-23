@@ -5332,7 +5332,7 @@ function decryptDataV2With(keys: Uint8Array[], circleId: string, encryptedData: 
   throw new Error('decryptDataV2: decryption failed with all key versions');
 }
 
-/** A session-key answer (GET /circles/{id}/session-keys/{id}): session_keys.rs SessionKeyResponse. */
+/** A session-key answer (GET /circles/{id}/session-keys/{id}). */
 export interface SessionKeyAnswer {
   session_key_id: string;
   encrypted_session_key: string;

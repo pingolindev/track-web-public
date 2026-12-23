@@ -65,6 +65,8 @@ vi.mock('../lib/crypto', () => ({
     return blob(ctx);
   },
   decryptDataV2: (_keyId: string, sealed: { ciphertext: string }) => sealed.ciphertext,
+  decryptDataV2Opened: (_keyId: string, sealed: { ciphertext: string }) => ({ text: sealed.ciphertext, keyVersion: 1 }),
+  isCurrentKeyVersion: (_keyId: string, version: number) => version === 1,
   deriveUserPseudonym: () => 'a'.repeat(32),
 }));
 

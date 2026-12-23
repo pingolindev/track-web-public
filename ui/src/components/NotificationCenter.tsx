@@ -20,7 +20,7 @@ import { Component, createSignal, For, Show } from 'solid-js';
 import { useT } from '../lib/i18n';
 import { notificationsStore, Notification } from '../stores/notifications';
 import { isSosNotificationType } from '../lib/notificationTypes';
-import { notificationCopy } from '../lib/notificationCopy';
+import { notificationCopy, rowTime } from '../lib/notificationCopy';
 import { relativeTime } from '../lib/relativeTime';
 
 // In the app's own bundle, not a lazy chunk: it renders, closed, with every
@@ -49,7 +49,7 @@ const NotificationCenter: Component<NotificationCenterProps> = (props) => {
     return all;
   };
 
-  const formatTime = (dateString: string) => relativeTime(new Date(dateString), new Date(), t);
+  const formatTime = (date: Date) => relativeTime(date, new Date(), t);
 
   const getNotificationIcon = (type: string) => {
     if (isSosNotificationType(type)) return '\u{1F6A8}'; // rotating light (emergency)
@@ -153,7 +153,8 @@ const NotificationCenter: Component<NotificationCenterProps> = (props) => {
           <For each={filteredNotifications()}>
             {(notification) => {
               // Named by this browser where it can name them; the server's words otherwise.
-              const copy = () => notificationCopy(t, notification, notificationsStore.factsFor(notification));
+              const facts = () => notificationsStore.factsFor(notification);
+              const copy = () => notificationCopy(t, notification, facts());
               return (
               <div
                 class={`notification-item ${notification.isRead ? 'read' : 'unread'} ${isSosNotificationType(notification.notificationType) ? 'sos' : ''}`}
@@ -170,7 +171,7 @@ const NotificationCenter: Component<NotificationCenterProps> = (props) => {
                   <Show when={copy().body}>
                     <div class="notification-body">{copy().body}</div>
                   </Show>
-                  <div class="notification-time">{formatTime(notification.createdAt)}</div>
+                  <div class="notification-time">{formatTime(rowTime(notification, facts()))}</div>
                 </div>
                 <button
                   class="notification-delete"

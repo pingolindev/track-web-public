@@ -19,11 +19,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 // The roster names people by an encrypted display name. The server suppresses
-// the plaintext `display_name` whenever an encrypted one exists
-// (routes/circles.rs, the members handler), and every current client uploads
-// one, so a store that only read the plaintext fields would name every member
-// "Member" in the circle dialog, the key-changed alert, place-alert
-// notifications and shared-destination attribution. Same pattern as
+// the plaintext `display_name` whenever an encrypted one exists, and every
+// current client uploads one, so a store that only read the plaintext fields
+// would name every member "Member" in the circle dialog, the key-changed alert,
+// place-alert notifications and shared-destination attribution. Same pattern as
 // circles.rotateSelfWrap.test.ts: the real store, with crypto / apiClient /
 // auth mocked.
 

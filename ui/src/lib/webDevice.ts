@@ -34,10 +34,10 @@
  *   check stays as it is; this gives the browser a device
  *   of its own.
  *
- * Not for "Notify my circle": raising one is phone-only, and nothing in the
- * web app calls `POST /api/v1/sos`. Receiving one does not need any of this:
- * web push is delivered from `web_push_subscriptions` by track-backend
- * itself (`send_web_push_to_user`), not through `push_device_tokens`.
+ *   Not for "Notify my circle": raising one is phone-only, and nothing in the
+ *   web app calls `POST /api/v1/sos`. Receiving one does not need any of this:
+ *   web push is delivered from `web_push_subscriptions`, not through
+ *   `push_device_tokens`.
  *
  * The push coupling
  *   `push_device_tokens` cannot hold a row with no way to reach it:

@@ -459,10 +459,10 @@ export async function restoreTrackSettings(
  *
  * The server does not leave `circle_id` empty for personal points. Personal
  * tracking uses the nil "self" circle, and the export stringifies the column
- * (`toString(circle_id) as circle_id`, routes/export.rs), so a personal row
- * arrives as the 36-character string "00000000-0000-0000-0000-000000000000",
- * which is truthy in JavaScript. A plain `if (r.circle_id)` would read every
- * row as shared and restore nothing.
+ * (`toString(circle_id) as circle_id`), so a personal row arrives as the
+ * 36-character string "00000000-0000-0000-0000-000000000000", which is
+ * truthy in JavaScript. A plain `if (r.circle_id)` would read every row as
+ * shared and restore nothing.
  *
  * The other spellings of "no circle" are accepted too: absent, null, empty, an
  * undashed nil UUID, and the literal "self" that the ingest wire uses for the
@@ -605,17 +605,17 @@ function epochMs(v: unknown): number | null {
  * The insertion time to restore a point with.
  *
  * `/locations/restore` refuses a row without `inserted_at_ms`, and older backup
- * files don't carry it. It is a server pagination cursor
- * (`LocationExport::inserted_at_ms`, paired with `row_key`), not part of the
- * file's payload, so `format_version` says nothing about it. Without this such
- * a backup would restore no points, and the file gives a reader no way to tell.
+ * files don't carry it. It is a server pagination cursor (paired with
+ * `row_key`), not part of the file's payload, so `format_version` says nothing
+ * about it. Without this such a backup would restore no points, and the file
+ * gives a reader no way to tell.
  *
- * The field matters for ordering only. It is in neither dedupe key
- * (`dedupe_key`, `source_key` in routes/locations_restore.rs), and retention,
- * partitioning and TTL all key off `date`, which ClickHouse derives from
- * `day_bucket` (`date Date DEFAULT toDate('1970-01-01') + day_bucket`). Its one
- * job is to keep restored history out of `argMax(payload, inserted_at)`, so
- * putting back six months of history does not move the map to March.
+ * The field matters for ordering only. It is in neither of the server's dedupe
+ * keys, and retention, partitioning and TTL all key off `date`, which
+ * ClickHouse derives from `day_bucket` (`date Date DEFAULT
+ * toDate('1970-01-01') + day_bucket`). Its one job is to keep restored history
+ * out of `argMax(payload, inserted_at)`, so putting back six months of history
+ * does not move the map to March.
  *
  * So it can be derived from what every older file carries:
  *
@@ -623,7 +623,7 @@ function epochMs(v: unknown): number | null {
  *   2. Midnight UTC of `day_bucket`. Always available: the restore
  *      requires `day_bucket` regardless, and this is the same
  *      conversion the ingest path uses for an E2EE row
- *      (`day_bucket as i64 * 86400 * 1000`, track-ingest/src/main.rs).
+ *      (`day_bucket as i64 * 86400 * 1000`).
  *
  * Both are <= the true original in the ordinary case (a point ingested on the
  * day it happened), and the fallback errs strictly older. That makes this
@@ -748,11 +748,10 @@ async function restoreHistory(file: TrackExportFile, summary: TrackRestoreSummar
 /**
  * Say, when restoring, that the free tier will delete most of this.
  *
- * The reaper deletes on `date`, which ClickHouse derives from `day_bucket`
- * (`services/free_tier_retention.rs`), so what will go is decided the moment
- * the rows land. A restore that reported "4,182 locations restored" and said
- * nothing of it would mislead, most of all somebody whose premium has just
- * lapsed.
+ * The reaper deletes on `date`, which ClickHouse derives from `day_bucket`, so
+ * what will go is decided the moment the rows land. A restore that reported
+ * "4,182 locations restored" and said nothing of it would mislead, most of all
+ * somebody whose premium has just lapsed.
  *
  * Keyed on `history_days`, the same figure the expiry banner and both phones
  * already show, so the number in this sentence matches the number everywhere

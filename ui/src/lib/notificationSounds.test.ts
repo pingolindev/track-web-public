@@ -42,7 +42,7 @@ const vectors = JSON.parse(readCode(VECTORS)) as {
 const sw = readCode(join(__dirname, '..', '..', 'public', 'sw.js'));
 
 describe('notification sounds: the shared rule', () => {
-  it('reads the vectors track docs/notification-sounds wrote, byte for byte', () => {
+  it('reads the shared vectors byte for byte', () => {
     const digest = createHash('sha256').update(readFileSync(VECTORS)).digest('hex');
     expect(digest).toBe('b6112eb3b2b6ac4e78ca3ceef8ee49a926ab90946ae66f333854e9f7e47ff924');
   });

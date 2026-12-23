@@ -171,14 +171,15 @@ const CIRCLE_TYPES = new Set([
 ]);
 
 /**
- * What a later lookup may still fill in a row's facts: the person, when the
- * lookup found no one (a check-in's sender opens only with the circle's key; an
- * alert's asker likewise), or the circle's name, when the page had none for it
- * yet. A row named while the page is still loading may lack either. A row with
- * both is complete and is never looked up again.
+ * What a later lookup may still fill in a row's facts: the person, when the lookup found no one (a
+ * check-in's sender opens only with the circle's key; an alert's asker likewise), a crossing's
+ * sealed time, which opens with the same key, or the circle's name, when the page had none for it
+ * yet. A row named while the page was still loading kept "A member …", or lost its circle, until a
+ * reload. A row that lacks none of these is complete and is never looked up again.
  */
 function shortOf(n: Notification, found: NamedFacts): boolean {
   if (!found.personId && !found.isSelf) return true;
+  if (found.crossedAt === null) return true;
   return !!n.circleId && !found.circle && CIRCLE_TYPES.has(n.notificationType);
 }
 
@@ -188,7 +189,14 @@ function fillsMore(next: NamedFacts, before: NamedFacts | undefined): boolean {
   return (!!next.personId && !before.personId)
     || (!!next.person && !before.person)
     || (!!next.circle && !before.circle)
-    || (!!next.isSelf && !before.isSelf);
+    || (!!next.isSelf && !before.isSelf)
+    || (!!next.crossedAt && !before.crossedAt);
+}
+
+/** The second lookup's facts, keeping what only the first one found. */
+function filledFacts(next: NamedFacts, before: NamedFacts | undefined): NamedFacts {
+  const found = Object.entries(next).filter(([, value]) => value !== null && value !== undefined);
+  return { ...next, ...before, ...Object.fromEntries(found) };
 }
 
 /**
@@ -210,7 +218,7 @@ async function nameAgain(): Promise<void> {
     naming.add(n.id);
     try {
       const found = await resolve(n);
-      if (found && fillsMore(found, facts()[n.id])) setFacts((prev) => ({ ...prev, [n.id]: found }));
+      if (found && fillsMore(found, facts()[n.id])) setFacts((prev) => ({ ...prev, [n.id]: filledFacts(found, prev[n.id]) }));
     } catch (err) {
       console.warn('[Notifications] could not name a row again:', errorLine(err));
     } finally {

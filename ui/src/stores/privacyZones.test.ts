@@ -22,9 +22,11 @@ import { createPrivacyZonesStore, ZONES_SYNC_EVERY_MS, type PrivacyZonesDeps, ty
 import { encodeZoneList, MAX_ZONES, upsertZone, deleteZone, type PrivacyZone, type PrivacyZoneList } from '../lib/privacyZones';
 
 /**
- * The web's copy of the phones' list rules (track-android
- * PrivacyZoneRepository): read, unreadable, older, and the save that names its
- * revision. A "seal" here is the plaintext itself, and "bad" doesn't open.
+ * The web's copy of the phones' list rules (track-android's
+ * PrivacyZoneRepository): read, unreadable, older, under a replaced key, and the
+ * save that names its revision. A "seal" here is the plaintext itself, "bad"
+ * doesn't open, and the nonce "replaced" stands for a personal key the account
+ * has replaced.
  */
 
 const HOME: PrivacyZone = { id: '0f1e2d3c-0000-4000-8000-000000000001', name: 'Home', lat: 52.52, lng: 13.405, radiusM: 500 };
@@ -32,8 +34,9 @@ const WORK: PrivacyZone = { id: '0f1e2d3c-0000-4000-8000-000000000002', name: ''
 const GYM: PrivacyZone = { id: '0f1e2d3c-0000-4000-8000-000000000003', name: 'Gym', lat: 48.85, lng: 2.35, radiusM: 300 };
 
 const blobOf = (list: PrivacyZoneList, revision = list.revision): ZonesBlob => ({ revision, nonce: 'n', ciphertext: encodeZoneList(list) });
+const underReplacedKey = (list: PrivacyZoneList): ZonesBlob => ({ ...blobOf(list), nonce: 'replaced' });
 
-/** A server holding one list, as the server does: a save lands only from the stored revision. */
+/** A server holding one list, as the real one does: a save lands only from the stored revision. */
 class FakeServer {
   stored: ZonesBlob | null = null;
   fetches: Array<() => ZonesFetch> = [];
@@ -69,7 +72,7 @@ function store() {
     seal: (json) => ({ nonce: 'n', ciphertext: json }),
     open: (sealed) => {
       if (sealed.ciphertext === 'bad') throw new Error('does not open');
-      return sealed.ciphertext;
+      return { json: sealed.ciphertext, keyInUse: sealed.nonce !== 'replaced' };
     },
     now: () => now,
   };
@@ -159,6 +162,94 @@ describe('reading the list', () => {
     await zones.load();
     expect(zones.zones()).toEqual([HOME, WORK]);
     expect(zones.notLoaded()).toBe(true);
+  });
+});
+
+describe('a list under a personal key the account has replaced', () => {
+  it('is taken, and a newer one under the key in use after it', async () => {
+    server.stored = underReplacedKey({ revision: 4, zones: [HOME] });
+    const zones = store();
+    expect(await zones.load()).toBe(true);
+    expect(zones.zones()).toEqual([HOME]);
+    expect(zones.notLoaded()).toBe(false);
+    server.stored = blobOf({ revision: 5, zones: [HOME, WORK] });
+    await zones.load();
+    expect(zones.zones()).toEqual([HOME, WORK]);
+  });
+
+  it('never shuts out the real one: revision 900 under the replaced key, then 6 under the key in use', async () => {
+    server.stored = underReplacedKey({ revision: 900, zones: [] });
+    const zones = store();
+    await zones.load();
+    expect(zones.zones()).toEqual([]);
+    server.stored = blobOf({ revision: 6, zones: [HOME] });
+    expect(await zones.load()).toBe(true);
+    expect(zones.zones()).toEqual([HOME]);
+    expect(zones.notLoaded()).toBe(false);
+  });
+
+  it('counts at once when it is newer, and the one before it is still accepted afterwards', async () => {
+    server.stored = blobOf({ revision: 6, zones: [HOME] });
+    const zones = store();
+    await zones.load();
+    server.stored = underReplacedKey({ revision: 7, zones: [HOME, GYM] });
+    await zones.load();
+    expect(zones.zones()).toEqual([HOME, GYM]);
+    server.stored = blobOf({ revision: 6, zones: [HOME] });
+    await zones.load();
+    expect(zones.zones()).toEqual([HOME]);
+    expect(zones.notLoaded()).toBe(false);
+  });
+
+  it('is refused when it is older than one seen under the key in use', async () => {
+    server.stored = blobOf({ revision: 6, zones: [HOME] });
+    const zones = store();
+    await zones.load();
+    server.stored = underReplacedKey({ revision: 5, zones: [] });
+    await zones.load();
+    expect(zones.zones()).toEqual([HOME]);
+    expect(zones.notLoaded()).toBe(true);
+  });
+
+  it('is refused when it is older than the one this tab has, though that is under a replaced key too', async () => {
+    server.stored = underReplacedKey({ revision: 7, zones: [HOME, GYM] });
+    const zones = store();
+    await zones.load();
+    server.stored = underReplacedKey({ revision: 6, zones: [HOME] });
+    await zones.load();
+    expect(zones.zones()).toEqual([HOME, GYM]);
+    expect(zones.notLoaded()).toBe(true);
+    expect(await zones.save((list) => upsertZone(list, WORK))).toBe('not_loaded');
+    expect(server.puts).toEqual([]);
+    // One under the key in use keeps its own rule.
+    server.stored = blobOf({ revision: 6, zones: [HOME] });
+    await zones.load();
+    expect(zones.zones()).toEqual([HOME]);
+    expect(zones.notLoaded()).toBe(false);
+  });
+
+  it('is a list all the same: "none saved" is not believed over it, and no edit starts from nothing', async () => {
+    server.stored = underReplacedKey({ revision: 3, zones: [HOME] });
+    const zones = store();
+    await zones.load();
+    server.stored = null;
+    expect(await zones.load()).toBe(true);
+    expect(zones.zones()).toEqual([HOME]);
+    expect(zones.notLoaded()).toBe(true);
+    expect(await zones.save((list) => upsertZone(list, GYM))).toBe('not_loaded');
+    expect(server.puts).toEqual([]);
+  });
+
+  it('is not saved again by a read; an edit saves it under the key in use, which then counts as seen', async () => {
+    server.stored = underReplacedKey({ revision: 3, zones: [HOME] });
+    const zones = store();
+    await zones.load();
+    expect(server.puts).toEqual([]);
+    expect(await zones.save((list) => upsertZone(list, GYM))).toBe('saved');
+    expect(server.stored).toEqual({ ...blobOf({ revision: 4, zones: [HOME, GYM] }) });
+    server.stored = underReplacedKey({ revision: 3, zones: [HOME] });
+    await zones.load();
+    expect(zones.zones()).toEqual([HOME, GYM]);
   });
 });
 

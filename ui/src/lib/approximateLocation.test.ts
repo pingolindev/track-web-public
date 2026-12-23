@@ -41,9 +41,9 @@ import { haversineDistance } from './distance';
 const MILE = METERS_PER_MILE;
 
 /**
- * Rows exactly as track-backend writes them (routes/locations.rs
- * `LocationResponse`): `sharing_mode` and `approximate_radius_miles` are
- * skipped when None, so "absent" is a missing key, never a null.
+ * Rows exactly as the server writes them: `sharing_mode` and
+ * `approximate_radius_miles` are skipped when None, so "absent" is a
+ * missing key, never a null.
  */
 const wireRow = (extra: string) => JSON.parse(
   `{"user_id":"bbbbbbbb-2222-4222-8222-bbbbbbbbbbbb","encrypted_user_id":null,"encrypted_device_id":null,` +

@@ -559,4 +559,32 @@ describe('a row named while the page was still loading is named once it can be',
 
     expect(notificationsStore.factsFor(row('row-s'))).toMatchObject({ person: 'Maya', personId: MAYA });
   });
+
+  it('a crossing whose time opens only once the keys are in: its time then, and nothing it had is lost', async () => {
+    const crossedAt = Date.parse('2026-10-14T09:00:00Z');
+    let keyIn = false;
+    const asked = await load([placeAlertRow('row-late')], () => (
+      keyIn
+        ? { person: null, personId: MAYA, place: null, crossedAt }
+        : { person: 'Maya', personId: MAYA, place: 'Home', crossedAt: null }
+    ));
+    expect(notificationsStore.factsFor(row('row-late'))?.crossedAt ?? null).toBeNull();
+
+    keyIn = true;
+    await notificationsStore.nameAgain();
+    expect(notificationsStore.factsFor(row('row-late'))).toMatchObject({ person: 'Maya', place: 'Home', crossedAt });
+
+    // Complete now: never looked up again.
+    const before = asked.length;
+    await notificationsStore.nameAgain();
+    expect(asked).toHaveLength(before);
+  });
+
+  it('a crossing told late keeps the place in the list the server gave it', async () => {
+    const early = Date.parse('2026-10-14T01:00:00Z');
+    await load([placeAlertRow('row-late'), checkInRow('row-check')], (n) => (
+      n.id === 'row-late' ? { person: 'Maya', personId: MAYA, crossedAt: early } : { person: 'Maya', personId: MAYA }
+    ));
+    expect(notificationsStore.notifications().map((n) => n.id)).toEqual(['row-late', 'row-check']);
+  });
 });

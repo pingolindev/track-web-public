@@ -19,11 +19,10 @@
 /**
  * Whether an in-app notification is an SOS, for its styling.
  *
- * The server writes the row as `sos_alert` (track-backend routes/sos.rs); `sos`
- * is the push's alert type and what the bell's local entries used. Compared
- * against `sos` alone, no SOS row would be styled as one. The follow-ups
- * (`sos_acknowledged`, `sos_resolved`) report rather than alarm, and keep the
- * ordinary style.
+ * The server writes the row as `sos_alert`; `sos` is the push's alert type and
+ * what the bell's local entries used. Compared against `sos` alone, no SOS row
+ * would be styled as one. The follow-ups (`sos_acknowledged`, `sos_resolved`)
+ * report rather than alarm, and keep the ordinary style.
  */
 export function isSosNotificationType(type: string): boolean {
   return type === 'sos' || type === 'sos_alert';

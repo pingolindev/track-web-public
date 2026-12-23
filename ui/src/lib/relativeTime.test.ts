@@ -51,7 +51,7 @@ describe('relative time in the reader\'s language', () => {
 
   it('the notification centre builds no time label by hand', () => {
     const source = readCode(join(__dirname, '..', 'components', 'NotificationCenter.tsx'));
-    expect(source).toContain('relativeTime(new Date(dateString), new Date(), t)');
+    expect(source).toContain('relativeTime(date, new Date(), t)');
     expect(source).not.toMatch(/t\('ago'\)|t\('justNow'\)/);
   });
 });

@@ -162,6 +162,7 @@ export function configureNamedNotifications(): void {
       placeAlertPlaceName,
       circleName: (circleId) => knownCircleName(circleId) ?? null,
       openUserId: openSealedUserId,
+      openOccurredAt: (circleId, blob) => openSealedField(circleId, blob, 'occurred_at')?.text ?? null,
       raiserOf: needsAttentionStore.raiserOf,
       claimantOf,
     }),

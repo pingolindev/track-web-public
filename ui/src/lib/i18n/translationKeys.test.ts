@@ -104,8 +104,8 @@ function helplineLines(): string[] {
  *
  * A prefix with no entry here fails, so a new `t(`x.${y}`)` call has to say what
  * `y` can be. If a domain is open-ended, the key should not be built by
- * concatenation: use an explicit exhaustive map, the shape push_notifications.rs
- * and AlertHandler.kt use for the same job.
+ * concatenation: use an explicit exhaustive map, the shape the server and the
+ * Android app use for the same job.
  */
 const DYNAMIC_KEY_DOMAINS: Record<string, () => string[]> = {
   'checkIns.type_': () => [...SERVER_CHECK_IN_TYPES],

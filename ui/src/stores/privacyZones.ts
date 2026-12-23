@@ -26,6 +26,13 @@
  *
  * - A list is taken only when it opens, says format 1, carries the server's
  *   revision inside, and is not older than one this tab has seen.
+ * - It may be sealed under a personal key the account has replaced: a device that
+ *   hasn't taken the new one yet still saves under it, and a zone added there
+ *   counts at once. Such a list never counts as "seen", though. Whoever has the
+ *   replaced key could forge one, and with a high enough revision it would shut
+ *   the real one out. It must not be older than the list this tab has either: the
+ *   server could hand out one it kept from before the replacement again.
+ * - "None saved" is believed only by a tab that has no list.
  * - Unreadable is not empty. A list that doesn't open here (no personal key in use
  *   yet, another format, a revision going back) leaves what this tab has as it is,
  *   and nothing is saved over it.
@@ -39,7 +46,7 @@
  */
 import { createRoot, createSignal } from 'solid-js';
 import { apiGet, apiPut, isApiSuccess } from '../lib/apiClient';
-import { decryptDataV2, encryptDataV2, hasSelfKey, SELF_CIRCLE_ID } from '../lib/crypto';
+import { decryptDataV2Opened, encryptDataV2, hasSelfKey, isCurrentKeyVersion, SELF_CIRCLE_ID } from '../lib/crypto';
 import {
   MAX_ZONES, chooseZone, decodeZoneList, encodeZoneList, isValidZoneList, lockedAccuracyM,
   type PrivacyZone, type PrivacyZoneList,
@@ -74,8 +81,8 @@ export interface PrivacyZonesDeps {
   canSeal(): boolean;
   /** Throws when it can't seal. */
   seal(json: string): SealedZones;
-  /** Throws when it doesn't open. */
-  open(sealed: SealedZones): string;
+  /** The plaintext, and whether the personal key in use opened it rather than one the account has replaced. Throws when it doesn't open. */
+  open(sealed: SealedZones): { json: string; keyInUse: boolean };
   now(): number;
 }
 
@@ -94,7 +101,8 @@ export interface ZonedPoint {
   accuracyM: number | null;
 }
 
-type Read = { kind: 'opened'; list: PrivacyZoneList } | { kind: 'unreadable' } | null;
+/** `list` at revision 0 = none saved. */
+type Read = { kind: 'opened'; list: PrivacyZoneList; keyInUse: boolean } | { kind: 'unreadable' } | null;
 
 export function createPrivacyZonesStore(deps: PrivacyZonesDeps) {
   /** null until the list has been read or saved in this tab. */
@@ -105,38 +113,44 @@ export function createPrivacyZonesStore(deps: PrivacyZonesDeps) {
 
   /** Moves at every reset, so an answer for the account before it is dropped. */
   let session = 0;
-  /** The highest revision this tab has seen: a server can't hand an older list back. */
+  /** The highest revision this tab has seen under the key in use: a server can't hand an older list back. */
   let highest = 0;
+  /** The revision of the list in `zones`: 0 while there is none. */
+  let revision = 0;
   let lastReadAt = 0;
 
   const known = (): boolean => zones() !== null;
 
-  const take = (list: PrivacyZoneList) => {
-    highest = Math.max(highest, list.revision);
+  /** Older than a list seen here, under a replaced key older than the one this tab has, or "none saved" while it has one. */
+  const goesBack = (list: PrivacyZoneList, keyInUse: boolean): boolean =>
+    list.revision < highest || (!keyInUse && list.revision < revision) || (list.revision === 0 && revision > 0);
+
+  const take = (list: PrivacyZoneList, keyInUse: boolean) => {
+    if (keyInUse) highest = Math.max(highest, list.revision);
+    revision = list.revision;
     setZones(list.zones);
     setNotLoaded(false);
   };
 
-  const open = (blob: ZonesBlob): PrivacyZoneList | null => {
-    if (!deps.canSeal()) return null;
-    let json: string;
+  const open = (blob: ZonesBlob): Read => {
+    if (!deps.canSeal()) return { kind: 'unreadable' };
+    let opened: { json: string; keyInUse: boolean };
     try {
-      json = deps.open({ nonce: blob.nonce, ciphertext: blob.ciphertext });
+      opened = deps.open({ nonce: blob.nonce, ciphertext: blob.ciphertext });
     } catch {
-      return null;
+      return { kind: 'unreadable' };
     }
     // The revision inside is the one the server keeps: a list relabelled as another revision doesn't read.
-    const list = decodeZoneList(json);
-    return list && list.revision === blob.revision ? list : null;
+    const list = decodeZoneList(opened.json);
+    return list && list.revision === blob.revision ? { kind: 'opened', list, keyInUse: opened.keyInUse } : { kind: 'unreadable' };
   };
 
   /** What the server holds, opened; null when it couldn't be asked. */
   const read = async (): Promise<Read> => {
     const answer = await deps.fetch();
     if (answer.kind === 'failed') return null;
-    if (answer.blob === null) return { kind: 'opened', list: { revision: 0, zones: [] } };
-    const list = open(answer.blob);
-    return list ? { kind: 'opened', list } : { kind: 'unreadable' };
+    if (answer.blob === null) return { kind: 'opened', list: { revision: 0, zones: [] }, keyInUse: true };
+    return open(answer.blob);
   };
 
   /** Read the server's list. True when the zones are known here afterwards. */
@@ -151,12 +165,12 @@ export function createPrivacyZonesStore(deps: PrivacyZonesDeps) {
         return known();
       }
       lastReadAt = deps.now();
-      if (answer.list.revision < highest) {
-        // Older than a list seen here: what this tab has stays.
+      if (goesBack(answer.list, answer.keyInUse)) {
+        // What this tab has stays.
         setNotLoaded(true);
         return known();
       }
-      take(answer.list);
+      take(answer.list, answer.keyInUse);
       return true;
     } finally {
       if (at === session) setLoading(false);
@@ -175,13 +189,13 @@ export function createPrivacyZonesStore(deps: PrivacyZonesDeps) {
       const answer = await read();
       if (at !== session) return 'failed';
       if (answer === null) return 'failed';
-      if (answer.kind === 'unreadable' || answer.list.revision < highest) {
+      if (answer.kind === 'unreadable' || goesBack(answer.list, answer.keyInUse)) {
         setNotLoaded(true);
         return 'not_loaded';
       }
       const base = answer.list;
       lastReadAt = deps.now();
-      take(base);
+      take(base, answer.keyInUse);
       const next = edit(base.zones);
       if (next.length > MAX_ZONES) return 'full';
       if (!isValidZoneList(next)) return 'failed';
@@ -197,7 +211,7 @@ export function createPrivacyZonesStore(deps: PrivacyZonesDeps) {
       if (at !== session) return 'failed';
       if (put.kind === 'saved' && put.revision === list.revision) {
         lastReadAt = deps.now();
-        take(list);
+        take(list, true);
         return 'saved';
       }
       if (put.kind !== 'changed') return 'failed';
@@ -223,6 +237,7 @@ export function createPrivacyZonesStore(deps: PrivacyZonesDeps) {
   const reset = (): void => {
     session++;
     highest = 0;
+    revision = 0;
     lastReadAt = 0;
     setZones(null);
     setLoading(false);
@@ -266,7 +281,10 @@ const browserDeps: PrivacyZonesDeps = {
   },
   canSeal: () => hasSelfKey(),
   seal: (json) => encryptDataV2(SELF_CIRCLE_ID, json, PRIVACY_ZONES_FIELD_TAG),
-  open: (sealed) => decryptDataV2(SELF_CIRCLE_ID, sealed, PRIVACY_ZONES_FIELD_TAG),
+  open: (sealed) => {
+    const { text, keyVersion } = decryptDataV2Opened(SELF_CIRCLE_ID, sealed, PRIVACY_ZONES_FIELD_TAG);
+    return { json: text, keyInUse: isCurrentKeyVersion(SELF_CIRCLE_ID, keyVersion) };
+  },
   now: () => Date.now(),
 };
 

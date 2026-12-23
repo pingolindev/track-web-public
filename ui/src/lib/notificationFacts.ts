@@ -32,20 +32,22 @@
  *   stores/namedNotifications.ts).
  *
  * What each row says about whom, from its metadata (the server's writers):
- * - `place_alert`: `target_user_id` (the person who crossed), `place_id`.
+ * - `place_alert`: `target_user_id` (the person who crossed), `place_id`, and
+ *   when they crossed, sealed: `encrypted_occurred_at` + `occurred_at_nonce` (hex).
  * - `check_in`: the check-in's own sealed `encrypted_user_id` + `user_id_nonce`
  *   (hex), and `place_id` when it has one.
  * - `member_joined`: `joined_user_id`.
  * - `circle_ownership_claim`: `claim_id`, whose claimant the circle's claim names.
  * - `circle_ownership_transferred`: `new_owner_id`.
  * - `sos_alert`, `sos_resolved`: `sos_id`, whose sealed raiser the alert names;
- *   the raiser's own `sos_resolved` row also `closed_by` when someone else closed
- *   it (everyone else's row has no such key).
+ *   the raiser's own `sos_resolved` row also has `closed_by` when someone else
+ *   closed it (nobody else's row has that key).
  * - `sos_acknowledged` (the raiser's row only): `acknowledged_by`, who is
  *   responding.
- * Ids only, never names; an older row has none.
+ * Ids only, never names; an older row may have none.
  */
 import { canonicalIdOrNull, sameId } from './canonicalId';
+import { parseDecryptedTimestamp } from './decryptedTimestamp';
 import type { NamedFacts, NotificationRow } from './notificationCopy';
 
 export interface FactDeps {
@@ -66,6 +68,8 @@ export interface FactDeps {
   circleName(circleId: string): string | null;
   /** Open a sealed user id (field tag "user_id") with the circle's key; null when it won't. */
   openUserId(circleId: string, blob: { nonce: string; ciphertext: string }): string | null;
+  /** Open a crossing's sealed time (field tag "occurred_at") with the circle's keys; null when it won't. */
+  openOccurredAt?(circleId: string, blob: { nonce: string; ciphertext: string }): string | null;
   /** Who asked in "needs attention" alert `sosId`, opened here; null when unknown. */
   raiserOf(sosId: string): Promise<string | null>;
   /** The claimant of claim `claimId` on `circleId`, when this browser can read it. */
@@ -171,9 +175,22 @@ export async function namedFacts(row: NotificationRow, deps: FactDeps): Promise<
     }
   };
 
+  /** When the crossing happened; no key at all for a row that carries no sealed time. */
+  const crossing = (): Pick<NamedFacts, 'crossedAt'> => {
+    const nonce = str(meta.occurred_at_nonce);
+    const ciphertext = str(meta.encrypted_occurred_at);
+    if (!circleId || !nonce || !ciphertext) return {};
+    const at = parseDecryptedTimestamp(safely(() => deps.openOccurredAt?.(circleId, { nonce, ciphertext })))?.getTime();
+    return { crossedAt: at && at > 0 ? at : null };
+  };
+
   switch (row.notificationType) {
     case 'place_alert':
-      return { ...(await person(str(meta.target_user_id))), place: await placeAlertPlace(str(meta.place_id)) };
+      return {
+        ...(await person(str(meta.target_user_id))),
+        place: await placeAlertPlace(str(meta.place_id)),
+        ...crossing(),
+      };
     case 'check_in': {
       const nonce = str(meta.user_id_nonce);
       const ciphertext = str(meta.encrypted_user_id);
